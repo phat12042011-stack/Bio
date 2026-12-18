@@ -1,0 +1,1021 @@
+html
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>FPS Pro | Build PC & Gaming Gear Link-in-Bio</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Font Be Vietnam Pro & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        neonPurple: '#8B5CF6',
+                        neonViolet: '#A855F7',
+                        neonCyan: '#06B6D4',
+                        darkBg: '#050508',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 5s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #050508;
+            color: #F3F4F6;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Canvas hạt ánh sáng neon ở nền */
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng nền Ambient RGB cực quang aurora phát sáng mờ */
+        .rgb-bg-blob {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            opacity: 0.28;
+            z-index: -2;
+            pointer-events: none;
+            animation: floatBlob 14s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -30px) scale(1.08); }
+        }
+
+        /* Lưới tọa độ công nghệ perspective grid mờ ở nền */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(168, 85, 247, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.055) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: -1;
+            pointer-events: none;
+            mask-image: radial-gradient(circle at center top, black 42%, transparent 92%);
+            -webkit-mask-image: radial-gradient(circle at center top, black 42%, transparent 92%);
+        }
+
+        /* Hiệu ứng kính mờ Glassmorphism */
+        .glass-card {
+            background: rgba(16, 16, 26, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .glass-card:hover {
+                border-color: rgba(168, 85, 247, 0.5);
+                box-shadow: 0 12px 32px -8px rgba(124, 58, 237, 0.25), 0 0 18px rgba(6, 182, 212, 0.14);
+            }
+        }
+
+        /* 3D Tilt & Spotlight Card (Chỉ kích hoạt trên máy tính có chuột) */
+        .tilt-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .tilt-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(
+                    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                    rgba(168, 85, 247, 0.18),
+                    rgba(6, 182, 212, 0.08) 40%,
+                    transparent 70%
+                );
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                pointer-events: none;
+                z-index: 1;
+            }
+            .tilt-card:hover::before {
+                opacity: 1;
+            }
+        }
+
+        /* Avatar vòng RGB xoay liên tục */
+        .avatar-rgb-wrapper {
+            position: relative;
+            border-radius: 28px;
+            padding: 3px;
+            overflow: hidden;
+            box-shadow: 0 0 28px rgba(139, 92, 246, 0.45);
+        }
+        .avatar-rgb-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from 0deg, #8B5CF6, #06B6D4, #EC4899, #8B5CF6);
+            animation: spinSlow 4.5s linear infinite;
+            z-index: 0;
+        }
+        @keyframes spinSlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Nút CTA Gradient tím-cyan kèm hiệu ứng Shimmer lướt qua */
+        .btn-cta {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #7C3AED 0%, #8B5CF6 48%, #06B6D4 125%);
+            box-shadow: 0 4px 18px rgba(139, 92, 246, 0.38);
+            transition: all 0.25s ease;
+        }
+        .btn-cta::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .btn-cta:hover::after {
+                left: 160%;
+            }
+            .btn-cta:hover {
+                box-shadow: 0 6px 26px rgba(168, 85, 247, 0.6), 0 0 14px rgba(6, 182, 212, 0.35);
+                filter: brightness(1.08);
+                transform: translateY(-1px);
+            }
+        }
+        .btn-cta:active {
+            transform: scale(0.97);
+        }
+
+        /* Viền Gradient mảnh cho Bento Card */
+        .bento-border {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.4), rgba(255, 255, 255, 0.08) 45%, rgba(6, 182, 212, 0.4));
+            padding: 1px;
+        }
+
+        /* Ẩn thanh cuộn ngang cho danh mục trên mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Hiệu ứng Toast thông báo */
+        @keyframes slideUpToast {
+            from { opacity: 0; transform: translate(-50%, 18px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: slideUpToast 0.25s ease-out forwards;
+        }
+
+        /* Hiệu ứng Bottom Sheet cho Modal trên Mobile */
+        @media (max-width: 639px) {
+            @keyframes sheetUp {
+                from { transform: translateY(100%); }
+                to { transform: translateY(0); }
+            }
+            .mobile-sheet {
+                animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-neonPurple/40 selection:text-white">
+
+    <!-- NỀN ĐỘNG: CANVAS HẠT ÁNH SÁNG + AURORA + PERSPECTIVE GRID -->
+    <canvas id="bgCanvas"></canvas>
+    <div class="rgb-bg-blob w-72 h-72 sm:w-96 sm:h-96 bg-purple-700 -top-20 -left-20"></div>
+    <div class="rgb-bg-blob w-64 h-64 sm:w-[26rem] sm:h-[26rem] bg-cyan-600 top-1/3 -right-24" style="animation-delay: -5s;"></div>
+    <div class="rgb-bg-blob w-72 h-72 bg-violet-800 bottom-0 left-1/4" style="animation-delay: -9s;"></div>
+    <div class="cyber-grid"></div>
+
+    <!-- CONTAINER CHÍNH: CO GIÃN CHUẨN MOBILE -> TABLET -> DESKTOP -->
+    <main class="w-full max-w-6xl mx-auto px-3.5 py-4 sm:px-6 sm:py-8 lg:px-8 lg:py-10 relative z-10">
+
+        <!-- BENTO PROFILE HEADER (KHÔNG CÓ LIVE DEAL, KHÔNG CÓ ĐẾM NGƯỢC) -->
+        <header class="bento-border rounded-[24px] sm:rounded-[28px] mb-5 sm:mb-7 shadow-2xl shadow-purple-950/35">
+            <div class="bg-[#0b0b12]/88 backdrop-blur-2xl rounded-[23px] sm:rounded-[27px] overflow-hidden relative">
+                <!-- Banner lưới cyberpunk -->
+                <div class="h-24 sm:h-32 md:h-36 bg-gradient-to-r from-[#170f33] via-[#0e142f] to-[#072433] relative flex items-start justify-end p-3 sm:p-4">
+                    <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(to right, rgba(6,182,212,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(139,92,246,0.22) 1px, transparent 1px); background-size: 22px 22px;"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b12] via-transparent to-transparent"></div>
+
+                    <!-- Nút hành động góc phải dễ bấm trên cả mobile & desktop -->
+                    <div class="relative z-10 flex items-center gap-2">
+                        <button onclick="openSubscribeModal()" class="min-h-[36px] sm:min-h-[38px] flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-purple-400/45 text-[11px] sm:text-xs font-semibold text-white hover:bg-purple-600/40 transition-all active:scale-95">
+                            <svg class="w-3.5 h-3.5 text-neonViolet shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                            </svg>
+                            <span class="hidden sm:inline">Đăng ký nhận deal</span>
+                            <span class="sm:hidden">Subscribe</span>
+                        </button>
+                        <button onclick="copyProfileLink()" aria-label="Chia sẻ trang Bio" class="min-w-[36px] min-h-[36px] sm:min-w-[38px] sm:min-h-[38px] flex items-center justify-center rounded-full bg-black/60 backdrop-blur-md border border-cyan-400/45 text-gray-200 hover:text-white hover:bg-cyan-500/30 transition-all active:scale-95">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phần Profile nội dung -->
+                <div class="px-4 pb-5 sm:px-6 sm:pb-7 pt-0 flex flex-col items-center text-center relative">
+                    <!-- Avatar vòng RGB xoay liên tục: 80px mobile, 104px desktop -->
+                    <div class="avatar-rgb-wrapper -mt-11 sm:-mt-14 mb-2.5 sm:mb-3 transition-transform duration-300 hover:scale-105">
+                        <div class="w-20 h-20 sm:w-[104px] sm:h-[104px] rounded-[25px] bg-[#0e0c1a] overflow-hidden flex items-center justify-center relative z-10">
+                            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#1E1B4B"/>
+                                        <stop offset="0.5" stop-color="#3B0764"/>
+                                        <stop offset="1" stop-color="#083344"/>
+                                    </linearGradient>
+                                    <linearGradient id="fpsGrad" x1="25" y1="30" x2="95" y2="90" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#C084FC"/>
+                                        <stop offset="1" stop-color="#22D3EE"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="120" height="120" fill="url(#bgGrad)"/>
+                                <circle cx="60" cy="60" r="34" stroke="url(#fpsGrad)" stroke-width="2.5" stroke-dasharray="14 8" opacity="0.9"/>
+                                <circle cx="60" cy="60" r="4" fill="#22D3EE"/>
+                                <line x1="60" y1="16" x2="60" y2="36" stroke="#A855F7" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="60" y1="84" x2="60" y2="104" stroke="#A855F7" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="16" y1="60" x2="36" y2="60" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="84" y1="60" x2="104" y2="60" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+                                <text x="60" y="65" text-anchor="middle" fill="white" font-family="Space Grotesk, Be Vietnam Pro, sans-serif" font-weight="700" font-size="18" letter-spacing="1.5">FPS</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Tên thương hiệu gradient & Tích xanh -->
+                    <div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-1.5">
+                        <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-cyan-300">
+                            FPS Pro
+                        </h1>
+                        <span title="Tài khoản đã xác minh" class="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-400 shadow-lg shadow-cyan-500/40 shrink-0">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <!-- Bio ngắn gọn -->
+                    <p class="text-[11px] sm:text-sm text-gray-300 max-w-xl leading-relaxed mb-4 px-1">
+                        Build PC tối ưu P/P <span class="text-neonViolet font-bold">•</span> Review Gaming Gear thực chiến <span class="text-neonCyan font-bold">•</span> Tổng hợp link sản phẩm chính hãng giá tốt
+                    </p>
+
+                    <!-- Hàng nút Social Media Icons (Touch-friendly) -->
+                    <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-5">
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="glass-card w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-gray-300 hover:text-cyan-300 hover:border-cyan-400/70 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="glass-card w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-gray-300 hover:text-red-400 hover:border-red-500/70 transition-all active:scale-95">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="glass-card w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-gray-300 hover:text-blue-400 hover:border-blue-500/70 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="glass-card w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-gray-300 hover:text-indigo-400 hover:border-indigo-500/70 transition-all active:scale-95">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- 3 Ô THỐNG KÊ NHỎ DẠNG BENTO (Luôn nằm trên 1 hàng đẹp mắt trên cả Mobile & Desktop) -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xl pt-4 border-t border-white/10">
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-2 hover:border-purple-400/40 transition-colors">
+                            <div class="font-display text-xs sm:text-base font-bold text-white">50+</div>
+                            <div class="text-[9px] sm:text-[11px] text-gray-400 font-medium leading-tight">Gear đã test</div>
+                        </div>
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-2 hover:border-cyan-400/40 transition-colors">
+                            <div class="font-display text-xs sm:text-base font-bold text-cyan-300">100%</div>
+                            <div class="text-[9px] sm:text-[11px] text-gray-400 font-medium leading-tight">Link chính hãng</div>
+                        </div>
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 px-1.5 sm:px-2 hover:border-purple-400/40 transition-colors">
+                            <div class="font-display text-xs sm:text-base font-bold text-purple-300">Free</div>
+                            <div class="text-[9px] sm:text-[11px] text-gray-400 font-medium leading-tight">Tư vấn P/P</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- KHU VỰC TÌM KIẾM & BỘ LỌC (GỌN GÀNG TRÊN MOBILE, CÂN ĐỐI TRÊN DESKTOP) -->
+        <div class="mb-5 sm:mb-7 space-y-2.5 sm:space-y-3">
+            <!-- Thanh tìm kiếm nhanh -->
+            <div class="relative w-full">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Tìm nhanh chuột, phím, màn hình AOC, HyperX..."
+                    class="w-full min-h-[44px] glass-card rounded-2xl py-2.5 pl-10 sm:pl-11 pr-4 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none focus:border-neonViolet/70 focus:ring-2 focus:ring-neonPurple/30"
+                >
+            </div>
+
+            <!-- Hàng bộ lọc: Cuộn ngang mượt mà trên Mobile, căn thẳng hàng trên Desktop -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="categoryTabs">
+                    <!-- Render tự động từ JS -->
+                </nav>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="priceTabs">
+                    <!-- Render tự động từ JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TIÊU ĐỀ SECTION NỔI BẬT -->
+        <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4 px-0.5">
+            <h2 id="sectionHeading" class="text-sm sm:text-lg font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
+                <span>🎮</span>
+                <span class="truncate">Gear Đỉnh Cao & Combo Sinh Viên</span>
+            </h2>
+            <span id="productCount" class="shrink-0 text-[11px] sm:text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2.5 sm:px-3 py-1 rounded-full">
+                6 sản phẩm
+            </span>
+        </div>
+
+        <!-- DANH SÁCH THẺ SẢN PHẨM: 1 cột Mobile | 2 cột Tablet | 3 cột Desktop -->
+        <section id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+            <!-- Render tự động từ JS -->
+        </section>
+
+        <!-- TRẠNG THÁI TRỐNG KHI TÌM KHÔNG THẤY -->
+        <div id="emptyState" class="hidden glass-card rounded-2xl p-8 sm:p-10 text-center">
+            <div class="text-3xl mb-2">🔍</div>
+            <p class="text-gray-200 font-semibold text-sm sm:text-base mb-1">Không tìm thấy sản phẩm phù hợp</p>
+            <p class="text-xs text-gray-400">Thử đổi tầm giá hoặc từ khóa tìm kiếm khác nhé!</p>
+        </div>
+
+        <!-- FOOTER & NÚT LÊN ĐẦU TRANG -->
+        <footer class="mt-10 sm:mt-14 pt-5 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs text-gray-400 text-center sm:text-left">
+            <p>Designed for <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300 font-bold">FPS Pro</span> • © 2026 Build PC & Gaming Gear</p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="min-h-[40px] glass-card px-4 py-2 rounded-full text-gray-200 hover:text-white flex items-center gap-1.5 active:scale-95">
+                <svg class="w-3.5 h-3.5 text-neonCyan" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                </svg>
+                Lên đầu trang
+            </button>
+        </footer>
+
+    </main>
+
+    <!-- MODAL XEM NHANH (QUICK VIEW): BOTTOM-SHEET TRÊN MOBILE / HỘP THOẠI TRÊN DESKTOP -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
+        <div class="mobile-sheet glass-card rounded-t-[28px] sm:rounded-3xl w-full sm:w-[95%] max-w-md max-h-[90vh] overflow-y-auto border-t sm:border border-purple-500/45 relative shadow-2xl shadow-purple-950/60">
+            <!-- Thanh kéo trực quan chỉ hiện trên mobile -->
+            <div class="w-10 h-1 bg-white/25 rounded-full mx-auto mt-2.5 mb-1 sm:hidden"></div>
+
+            <button onclick="closeQuickView()" aria-label="Đóng" class="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-20 w-9 h-9 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white hover:bg-rose-500/35 transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Khung hình ảnh -->
+            <div id="qvImageBox" class="h-36 sm:h-44 bg-gradient-to-br from-[#191432] via-[#121022] to-[#082430] flex items-center justify-center p-4 border-b border-white/10 relative">
+                <!-- Nội dung render từ JS -->
+            </div>
+
+            <!-- Chi tiết sản phẩm -->
+            <div class="p-4 sm:p-5">
+                <div id="qvPills" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+                <h3 id="qvTitle" class="text-base sm:text-lg font-extrabold text-white leading-snug mb-2"></h3>
+                
+                <!-- Giá -->
+                <div class="flex items-baseline gap-2.5 mb-3.5">
+                    <span id="qvPrice" class="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300"></span>
+                    <span id="qvOldPrice" class="text-xs text-gray-500 line-through"></span>
+                </div>
+
+                <!-- Đánh giá thực tế từ FPS Pro -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-3.5 mb-3.5">
+                    <div class="text-[10px] sm:text-[11px] font-bold text-cyan-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                        <span>💬</span> Đánh giá thực tế từ FPS Pro
+                    </div>
+                    <p id="qvReview" class="text-xs text-gray-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Khung Copy Mã Giảm Giá -->
+                <div class="bg-purple-950/40 border border-dashed border-purple-400/60 rounded-2xl p-3 mb-4 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <div class="text-[10px] text-purple-300 font-semibold uppercase">Mã giảm giá Shopee / TikTok</div>
+                        <div id="qvVoucher" class="text-sm font-mono font-extrabold text-amber-300 tracking-wider truncate">FPSPRO50K</div>
+                    </div>
+                    <button onclick="copyVoucher()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-purple-600/35 hover:bg-purple-600/55 border border-purple-400/50 text-xs font-bold text-white transition-all active:scale-95 whitespace-nowrap">
+                        📋 Copy Mã
+                    </button>
+                </div>
+
+                <!-- Nút Tới Nơi Mua Ngay (Chiều cao 46px dễ bấm ngón cái) -->
+                <a id="qvBuyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-cta w-full min-h-[46px] py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2">
+                    Tới Nơi Mua Ngay
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐĂNG KÝ NHẬN DEAL (SUBSCRIBE) -->
+    <div id="subscribeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 w-[95%] max-w-sm border border-purple-500/40 relative">
+            <button onclick="closeSubscribeModal()" class="absolute top-3.5 right-3.5 text-gray-400 hover:text-white p-1.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="w-11 h-11 rounded-2xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center mb-3 text-xl">
+                🔥
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-1">Nhận Kèo Săn Deal Gear</h3>
+            <p class="text-xs text-gray-300 mb-4 leading-relaxed">
+                Để lại email để nhận thông báo khi có mã giảm giá sâu màn hình, chuột, phím cơ và kèo Build PC ngon nhất tuần!
+            </p>
+            <form onsubmit="handleSubscribe(event)" class="space-y-3">
+                <input type="email" required placeholder="Nhập email của bạn..." class="w-full min-h-[44px] rounded-xl bg-black/40 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neonViolet">
+                <button type="submit" class="btn-cta w-full min-h-[44px] py-2.5 rounded-xl text-sm font-bold text-white">
+                    Đăng Ký Ngay
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast" class="fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 bg-[#161524] border border-cyan-400/50 text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-2xl shadow-purple-900/60 max-w-[92vw] whitespace-nowrap">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg" class="truncate">Đã copy!</span>
+    </div>
+
+    <script>
+        // Kiểm tra thiết bị có chuột thật (Desktop) hay cảm ứng (Mobile/Tablet)
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        /**
+         * =========================================================================
+         * 1. DANH SÁCH DANH MỤC & TẦM GIÁ
+         * =========================================================================
+         */
+        const categories = [
+            "Tất cả",
+            "Màn hình",
+            "Chuột & Phím",
+            "Tai nghe",
+            "Combo Sinh Viên"
+        ];
+
+        const priceRanges = [
+            { id: "all", label: "Tất cả giá" },
+            { id: "under500", label: "Dưới 500K" },
+            { id: "500to2m", label: "500K - 2TR" },
+            { id: "over2m", label: "Trên 2TR" }
+        ];
+
+        /**
+         * =========================================================================
+         * 2. DỮ LIỆU SẢN PHẨM AFFILIATE (CHỈNH SỬA DỄ DÀNG TẠI ĐÂY)
+         * - link: THAY LINK AFFILIATE SHOPEE / TIKTOK CỦA BẠN VÀO ĐÂY
+         * - imageUrl: Dán link ảnh thật hoặc để trống "" dùng đồ họa SVG Cyberpunk.
+         * =========================================================================
+         */
+        const products = [
+            {
+                id: 1,
+                name: "Màn hình Gaming AOC 24G11ZE 240Hz IPS",
+                tags: ["240Hz", "IPS", "24 Inch", "0.3ms"],
+                priceNum: 3190000,
+                price: "3.190.000đ",
+                oldPrice: "3.990.000đ",
+                badge: "Best P/P",
+                badgeColor: "from-emerald-500 to-cyan-500",
+                categories: ["Màn hình", "Combo Sinh Viên"],
+                review: "Con màn 240Hz IPS đáng tiền nhất tầm giá 3 triệu hiện tại. Bắn Valorant / CS2 mượt không bóng mờ, màu sắc tươi sáng chuẩn chỉnh.",
+                voucher: "FPSPRO50K",
+                link: "https://s.shopee.vn/example-aoc-24g11ze", // <-- Thay link affiliate Shopee của bạn
+                iconType: "monitor",
+                imageUrl: ""
+            },
+            {
+                id: 2,
+                name: "Chuột không dây siêu nhẹ VXE R1 Pro Max",
+                tags: ["PAW3395", "54g", "4KHz", "Pin 150h"],
+                priceNum: 950000,
+                price: "950.000đ",
+                oldPrice: "1.250.000đ",
+                badge: "Hot Deal",
+                badgeColor: "from-rose-500 to-orange-500",
+                categories: ["Chuột & Phím"],
+                review: "Cảm biến PAW3395 đầu bảng, trọng lượng siêu nhẹ cầm claw grip hay fingertip đều dính tâm cực sướng. Pin trâu cả tuần không lo sạc.",
+                voucher: "MOUSEVIP30K",
+                link: "https://s.shopee.vn/example-vxe-r1-pro-max", // <-- Thay link affiliate Shopee của bạn
+                iconType: "mouse",
+                imageUrl: ""
+            },
+            {
+                id: 3,
+                name: "Bàn phím cơ Custom Xinmeng M71 Nhôm CNC",
+                tags: ["Nhôm CNC", "3 Mode", "Hotswap", "RGB"],
+                priceNum: 1290000,
+                price: "1.290.000đ",
+                oldPrice: "1.850.000đ",
+                badge: "-30%",
+                badgeColor: "from-purple-600 to-pink-500",
+                categories: ["Chuột & Phím"],
+                review: "Gõ đầm tay, âm thanh creamy nổ lách tách sẵn từ nhà máy không cần mod thêm. Vỏ nhôm CNC nặng trịch siêu sang trên bàn máy.",
+                voucher: "KEYCAP40K",
+                link: "https://s.shopee.vn/example-xinmeng-m71", // <-- Thay link affiliate Shopee của bạn
+                iconType: "keyboard",
+                imageUrl: ""
+            },
+            {
+                id: 4,
+                name: "Tai nghe FPS HyperX Cloud III Gaming",
+                tags: ["Driver 53mm", "DTS:X", "Mic khử ồn"],
+                priceNum: 1990000,
+                price: "1.990.000đ",
+                oldPrice: "2.490.000đ",
+                badge: "Esports",
+                badgeColor: "from-sky-500 to-indigo-500",
+                categories: ["Tai nghe"],
+                review: "Nghe bước chân cực rõ hướng trái phải, đệm tai mềm đeo tryhard 5-6 tiếng không đau tai. Mic thu âm trong trẻo khi call Discord.",
+                voucher: "FPSAUDIO50K",
+                link: "https://s.shopee.vn/example-hyperx-cloud-3", // <-- Thay link affiliate Shopee của bạn
+                iconType: "headset",
+                imageUrl: ""
+            },
+            {
+                id: 5,
+                name: "Tay đỡ màn hình Human Motion T6 Pro",
+                tags: ["Piston trợ lực", "17-32 Inch", "Giấu dây"],
+                priceNum: 680000,
+                price: "680.000đ",
+                oldPrice: "890.000đ",
+                badge: "Must Have",
+                badgeColor: "from-violet-600 to-cyan-500",
+                categories: ["Combo Sinh Viên"],
+                review: "Giải phóng diện tích mặt bàn gọn gàng hơn hẳn chân đế zin. Xoay dọc màn hình code hay đọc chat livestream cực kỳ tiện lợi.",
+                voucher: "SETUP20K",
+                link: "https://s.shopee.vn/example-human-motion-t6-pro", // <-- Thay link affiliate Shopee của bạn
+                iconType: "arm",
+                imageUrl: ""
+            },
+            {
+                id: 6,
+                name: "Combo Gear Sinh Viên (Phím LED + Chuột + Pad)",
+                tags: ["Giá rẻ", "Full LED", "Bền bỉ", "Đủ món"],
+                priceNum: 420000,
+                price: "420.000đ",
+                oldPrice: "590.000đ",
+                badge: "Giá Hời",
+                badgeColor: "from-amber-500 to-orange-500",
+                categories: ["Combo Sinh Viên", "Chuột & Phím"],
+                review: "Lựa chọn tiết kiệm tối đa cho anh em sinh viên mới build PC. Đủ trọn bộ phím chuột lót chuột LED lung linh, chiến mượt mọi tựa game.",
+                voucher: "SINHVIEN25K",
+                link: "https://s.shopee.vn/example-combo-sinh-vien", // <-- Thay link affiliate Shopee của bạn
+                iconType: "combo",
+                imageUrl: ""
+            }
+        ];
+
+        // Trạng thái bộ lọc
+        let activeCategory = "Tất cả";
+        let activePriceRange = "all";
+        let searchQuery = "";
+        let currentVoucher = "FPSPRO50K";
+
+        function getGearSvg(type, sizeClass = "w-20 h-20") {
+            const svgs = {
+                monitor: `
+                    <svg class="${sizeClass} drop-shadow-[0_0_16px_rgba(168,85,247,0.55)]" viewBox="0 0 80 80" fill="none">
+                        <rect x="8" y="14" width="64" height="40" rx="5" fill="#131126" stroke="url(#g1)" stroke-width="3"/>
+                        <rect x="13" y="19" width="54" height="30" rx="2" fill="url(#screenGlow)"/>
+                        <text x="40" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Be Vietnam Pro">240Hz</text>
+                        <path d="M32 54L28 66H52L48 54" stroke="#A855F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="g1" x1="8" y1="14" x2="72" y2="54"><stop stop-color="#A855F7"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+                            <linearGradient id="screenGlow" x1="13" y1="19" x2="67" y2="49"><stop stop-color="#3B0764"/><stop offset="1" stop-color="#083344"/></linearGradient>
+                        </defs>
+                    </svg>`,
+                mouse: `
+                    <svg class="${sizeClass} drop-shadow-[0_0_16px_rgba(6,182,212,0.5)]" viewBox="0 0 80 80" fill="none">
+                        <rect x="23" y="12" width="34" height="56" rx="17" fill="#131126" stroke="url(#g2)" stroke-width="3"/>
+                        <line x1="40" y1="12" x2="40" y2="30" stroke="#06B6D4" stroke-width="2.5"/>
+                        <rect x="37" y="21" width="6" height="11" rx="3" fill="#A855F7"/>
+                        <circle cx="40" cy="48" r="4" fill="#22D3EE" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="g2" x1="23" y1="12" x2="57" y2="68"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+                        </defs>
+                    </svg>`,
+                keyboard: `
+                    <svg class="${sizeClass} drop-shadow-[0_0_16px_rgba(168,85,247,0.5)]" viewBox="0 0 80 80" fill="none">
+                        <rect x="6" y="24" width="68" height="32" rx="6" fill="#131126" stroke="url(#g3)" stroke-width="3"/>
+                        <rect x="13" y="31" width="8" height="6" rx="1.5" fill="#A855F7"/>
+                        <rect x="24" y="31" width="8" height="6" rx="1.5" fill="#C084FC"/>
+                        <rect x="35" y="31" width="8" height="6" rx="1.5" fill="#06B6D4"/>
+                        <rect x="46" y="31" width="8" height="6" rx="1.5" fill="#22D3EE"/>
+                        <rect x="57" y="31" width="10" height="6" rx="1.5" fill="#A855F7"/>
+                        <rect x="13" y="42" width="11" height="6" rx="1.5" fill="#3B82F6"/>
+                        <rect x="27" y="42" width="26" height="6" rx="1.5" fill="#A855F7"/>
+                        <rect x="56" y="42" width="11" height="6" rx="1.5" fill="#06B6D4"/>
+                        <defs>
+                            <linearGradient id="g3" x1="6" y1="24" x2="74" y2="56"><stop stop-color="#A855F7"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+                        </defs>
+                    </svg>`,
+                headset: `
+                    <svg class="${sizeClass} drop-shadow-[0_0_16px_rgba(124,58,237,0.5)]" viewBox="0 0 80 80" fill="none">
+                        <path d="M18 42V36C18 23.85 27.85 14 40 14C52.15 14 62 23.85 62 36V42" stroke="url(#g4)" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="12" y="38" width="12" height="22" rx="6" fill="#1E1B4B" stroke="#A855F7" stroke-width="2.5"/>
+                        <rect x="56" y="38" width="12" height="22" rx="6" fill="#1E1B4B" stroke="#06B6D4" stroke-width="2.5"/>
+                        <path d="M18 58C18 65 26 67 36 67" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="38" cy="67" r="3" fill="#22D3EE"/>
+                        <defs>
+                            <linearGradient id="g4" x1="18" y1="14" x2="62" y2="42"><stop stop-color="#A855F7"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+                        </defs>
+                    </svg>`,
+                arm: `
+                    <svg class="${sizeClass} drop-shadow-[0_0_16px_rgba(6,182,212,0.5)]" viewBox="0 0 80 80" fill="none">
+                        <path d="M22 64H58M40 64V52M40 52L24 38L44 22" stroke="url(#g5)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="24" cy="38" r="4" fill="#A855F7"/>
+                        <rect x="42" y="12" width="22" height="18" rx="3" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2.5"/>
+                        <defs>
+                            <linearGradient id="g5" x1="22" y1="22" x2="58" y2="64"><stop stop-color="#06B6D4"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+                        </defs>
+                    </svg>`,
+                combo: `
+                    <svg class="${sizeClass} drop-shadow-[0_0_16px_rgba(245,158,11,0.45)]" viewBox="0 0 80 80" fill="none">
+                        <rect x="8" y="34" width="44" height="22" rx="4" fill="#131126" stroke="#A855F7" stroke-width="2.5"/>
+                        <rect x="13" y="40" width="34" height="4" rx="1" fill="#22D3EE" opacity="0.8"/>
+                        <rect x="13" y="47" width="24" height="4" rx="1" fill="#A855F7" opacity="0.8"/>
+                        <rect x="57" y="30" width="15" height="26" rx="7.5" fill="#131126" stroke="#06B6D4" stroke-width="2.5"/>
+                        <circle cx="64.5" cy="40" r="2" fill="#F59E0B"/>
+                        <path d="M20 22L24 14L28 22L36 26L28 30L24 38L20 30L12 26L20 22Z" fill="#F59E0B" opacity="0.85"/>
+                    </svg>`
+            };
+            return svgs[type] || svgs.monitor;
+        }
+
+        function renderCategories() {
+            const container = document.getElementById("categoryTabs");
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="min-h-[38px] whitespace-nowrap px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 border active:scale-95 ${
+                            isActive 
+                            ? 'bg-gradient-to-r from-neonPurple to-neonViolet text-white border-purple-400/60 shadow-lg shadow-purple-700/40' 
+                            : 'glass-card text-gray-300 border-white/10 hover:text-white hover:border-purple-400/40'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderPriceRanges() {
+            const container = document.getElementById("priceTabs");
+            container.innerHTML = priceRanges.map(pr => {
+                const isActive = pr.id === activePriceRange;
+                return `
+                    <button 
+                        onclick="selectPriceRange('${pr.id}')"
+                        class="min-h-[34px] whitespace-nowrap px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 border active:scale-95 ${
+                            isActive 
+                            ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/60 shadow-md shadow-cyan-900/30' 
+                            : 'bg-white/5 text-gray-400 border-white/10 hover:text-white hover:border-cyan-400/40'
+                        }">
+                        ${pr.label}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function selectPriceRange(id) {
+            activePriceRange = id;
+            renderPriceRanges();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countEl = document.getElementById("productCount");
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === "Tất cả" || p.categories.includes(activeCategory);
+                const matchSearch = 
+                    p.name.toLowerCase().includes(searchQuery) || 
+                    p.tags.some(t => t.toLowerCase().includes(searchQuery));
+                
+                let matchPrice = true;
+                if (activePriceRange === "under500") matchPrice = p.priceNum < 500000;
+                else if (activePriceRange === "500to2m") matchPrice = p.priceNum >= 500000 && p.priceNum <= 2000000;
+                else if (activePriceRange === "over2m") matchPrice = p.priceNum > 2000000;
+
+                return matchCat && matchSearch && matchPrice;
+            });
+
+            countEl.textContent = `${filtered.length} sản phẩm`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="glass-card tilt-card rounded-2xl flex flex-col justify-between group" onmousemove="handleCardTilt(event, this)" onmouseleave="resetCardTilt(this)">
+                    <!-- Khung ảnh / SVG Mockup -->
+                    <div class="relative h-36 sm:h-44 bg-gradient-to-br from-[#161329] via-[#121022] to-[#0B1C26] flex items-center justify-center p-4 overflow-hidden border-b border-white/5">
+                        ${p.badge ? `
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold text-white bg-gradient-to-r ${p.badgeColor} shadow-md">
+                                ${p.badge}
+                            </span>
+                        ` : ''}
+
+                        ${p.imageUrl ? `
+                            <img src="${p.imageUrl}" alt="${p.name}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105 relative z-10" onerror="this.style.display='none'">
+                        ` : `
+                            <div class="transition-transform duration-300 group-hover:scale-110 relative z-10">
+                                ${getGearSvg(p.iconType)}
+                            </div>
+                        `}
+                    </div>
+
+                    <!-- Thông tin sản phẩm -->
+                    <div class="p-3.5 sm:p-4 flex flex-col flex-1 relative z-10">
+                        <h3 class="text-sm sm:text-[15px] font-bold text-white leading-snug mb-2 group-hover:text-cyan-300 transition-colors">
+                            ${p.name}
+                        </h3>
+
+                        <!-- Pill Tags thông số -->
+                        <div class="flex flex-wrap gap-1.5 mb-3.5 sm:mb-4">
+                            ${p.tags.map(t => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join("")}
+                        </div>
+
+                        <!-- Giá & 2 Nút bấm (Min-height 44px dễ chạm trên Mobile) -->
+                        <div class="mt-auto pt-3 border-t border-white/5">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-base sm:text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300">
+                                    ${p.price}
+                                </span>
+                                ${p.oldPrice ? `<span class="text-[11px] text-gray-500 line-through">${p.oldPrice}</span>` : ''}
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-cta flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-bold text-white flex items-center justify-center gap-1 whitespace-nowrap">
+                                    Săn Deal Ngay
+                                    <span class="text-[13px]">↗</span>
+                                </a>
+                                <button onclick="openQuickView(${p.id})" title="Xem nhanh & Lấy mã giảm giá" aria-label="Xem nhanh ${p.name}" class="glass-card min-w-[44px] min-h-[44px] p-2 rounded-xl text-gray-200 hover:text-cyan-300 hover:border-cyan-400/60 transition-all active:scale-95 flex items-center justify-center">
+                                    <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // Hiệu ứng 3D Tilt & Spotlight CHỈ chạy trên thiết bị có chuột thật
+        function handleCardTilt(e, card) {
+            if (!isFinePointer) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+        }
+
+        function resetCardTilt(card) {
+            if (!isFinePointer) return;
+            card.style.transform = `perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        }
+
+        function openQuickView(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            currentVoucher = p.voucher || "FPSPRO50K";
+            document.getElementById("qvImageBox").innerHTML = p.imageUrl 
+                ? `<img src="${p.imageUrl}" alt="${p.name}" class="h-full object-contain">`
+                : getGearSvg(p.iconType, "w-24 h-24 sm:w-28 sm:h-28");
+            
+            document.getElementById("qvPills").innerHTML = p.tags.map(t => 
+                `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-200">${t}</span>`
+            ).join("");
+
+            document.getElementById("qvTitle").textContent = p.name;
+            document.getElementById("qvPrice").textContent = p.price;
+            document.getElementById("qvOldPrice").textContent = p.oldPrice || "";
+            document.getElementById("qvReview").textContent = p.review;
+            document.getElementById("qvVoucher").textContent = currentVoucher;
+            document.getElementById("qvBuyLink").href = p.link;
+
+            const modal = document.getElementById("quickViewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById("quickViewModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        function copyVoucher() {
+            const tempInput = document.createElement("input");
+            tempInput.value = currentVoucher;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Đã copy mã: ${currentVoucher} 🎉`, "🏷️");
+        }
+
+        function copyProfileLink() {
+            const tempInput = document.createElement("input");
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Đã copy link Bio! Chia sẻ ngay 🚀");
+        }
+
+        function showToast(msg, icon = "✅") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            document.getElementById("toastIcon").textContent = icon;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex", "toast-show");
+
+            setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex", "toast-show");
+            }, 2500);
+        }
+
+        function openSubscribeModal() {
+            const modal = document.getElementById("subscribeModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+        function closeSubscribeModal() {
+            const modal = document.getElementById("subscribeModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+        function handleSubscribe(e) {
+            e.preventDefault();
+            closeSubscribeModal();
+            showToast("Đăng ký thành công! Nhận deal sớm nhất 🔥", "🎉");
+            e.target.reset();
+        }
+
+        function initParticleCanvas() {
+            const canvas = document.getElementById("bgCanvas");
+            const ctx = canvas.getContext("2d");
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resize);
+            resize();
+
+            // Giảm nhẹ số lượng hạt trên mobile để giữ pin & FPS tối đa
+            const maxParticles = window.innerWidth < 640 ? 28 : 55;
+            const count = Math.min(Math.floor(window.innerWidth / 22), maxParticles);
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    radius: Math.random() * 1.8 + 0.8,
+                    color: Math.random() > 0.5 ? "rgba(168, 85, 247, 0.72)" : "rgba(6, 182, 212, 0.72)"
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(147, 51, 234, ${0.14 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderProducts();
+        });
+
+        document.getElementById("subscribeModal").addEventListener("click", (e) => {
+            if (e.target.id === "subscribeModal") closeSubscribeModal();
+        });
+        document.getElementById("quickViewModal").addEventListener("click", (e) => {
+            if (e.target.id === "quickViewModal") closeQuickView();
+        });
+
+        window.onload = function() {
+            initParticleCanvas();
+            renderCategories();
+            renderPriceRanges();
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
