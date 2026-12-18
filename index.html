@@ -12,12 +12,9 @@
   <meta name="twitter:title" content="FPS Pro — Build PC, VGA, CPU & Gaming Gear" />
   <meta name="twitter:description" content="Tổng hợp cấu hình Build PC sẵn, linh kiện PC/VGA/CPU và gear tối ưu P/P." />
 
-  <!-- Fonts: Space Grotesk & Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN & Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -28,7 +25,9 @@
         extend: {
           fontFamily: {
             sans: ['Be Vietnam Pro', 'sans-serif'],
-            display: ['Space Grotesk', 'Be Vietnam Pro', 'sans-serif'],
+            display: ['Syne', 'Be Vietnam Pro', 'sans-serif'],
+            editorial: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             obsidian: '#040407',
@@ -44,10 +43,12 @@
 
   <style>
     :root {
-      --bg-base: #040407;
-      --accent-1: #8b5cf6;
-      --accent-2: #22d3ee;
-      --accent-3: #ec4899;
+      --bg-base: #07080c;
+      --surface-glass: rgba(12, 14, 20, 0.76);
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --accent-ice: #c4d7ff;
+      --accent-ember: #f59e0b;
     }
 
     * { box-sizing: border-box; }
@@ -55,27 +56,31 @@
 
     body {
       background-color: var(--bg-base);
-      color: #f4f4f8;
+      color: #f3f4f7;
       font-family: 'Be Vietnam Pro', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Fullscreen Video Background */
+    /* Editorial Studio Background: Video + Architectural Vignette + Fine Grain */
     #bg-video-wrap {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 20% 20%, #1a1033 0%, #040407 65%);
+      background:
+        radial-gradient(900px 520px at 14% -8%, rgba(120, 140, 190, 0.14), transparent 62%),
+        radial-gradient(760px 480px at 88% 12%, rgba(217, 119, 6, 0.08), transparent 60%),
+        linear-gradient(180deg, #090b10 0%, #06070a 60%, #040507 100%);
     }
     #bg-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0;
-      transform: scale(1.02);
+      opacity: 0.44;
+      filter: saturate(0.72) contrast(1.06) brightness(0.82);
+      transform: scale(1.01);
       transition: opacity 0.45s ease;
     }
     #bg-video-overlay {
@@ -84,143 +89,105 @@
       z-index: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(4, 4, 9, 0.56) 0%, rgba(4, 4, 9, 0.72) 55%, rgba(4, 4, 9, 0.9) 100%),
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.16), transparent 70%);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+        linear-gradient(180deg, rgba(6, 7, 10, 0.56) 0%, rgba(6, 7, 10, 0.72) 52%, rgba(5, 6, 9, 0.92) 100%),
+        radial-gradient(circle at 50% 35%, transparent 45%, rgba(0, 0, 0, 0.58) 100%);
     }
 
+    /* Subtle architectural drafting lines instead of neon grid */
     .bg-grid {
       background-image:
-        linear-gradient(to right, rgba(139, 92, 246, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 85%);
     }
 
+    /* Quiet ambient washes (no AI blob glow) */
     .aurora-blob {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(115px);
+      filter: blur(140px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.24;
-      animation: auroraFloat 14s ease-in-out infinite alternate;
+      opacity: 0.14;
     }
-    .aurora-1 { width: 460px; height: 460px; top: -150px; left: -120px; background: #7c3aed; }
-    .aurora-2 { width: 420px; height: 420px; top: 18%; right: -140px; background: #06b6d4; animation-delay: -5s; }
-    .aurora-3 { width: 380px; height: 380px; bottom: -120px; left: 25%; background: #db2777; animation-delay: -9s; opacity: 0.16; }
-
-    @keyframes auroraFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, -22px) scale(1.08); }
-      100% { transform: translate(-20px, 24px) scale(0.96); }
-    }
+    .aurora-1 { width: 520px; height: 340px; top: -120px; left: -120px; background: #475569; }
+    .aurora-2 { width: 420px; height: 300px; top: 24%; right: -140px; background: #92400e; opacity: 0.1; }
+    .aurora-3 { display: none; }
 
     #particle-canvas {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
+      opacity: 0.45;
     }
 
     #scroll-progress {
       position: fixed;
       top: 0; left: 0;
-      height: 3px;
+      height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, #8b5cf6, #22d3ee, #ec4899);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), var(--accent-ice), var(--accent-ember));
       z-index: 60;
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.85);
       transition: width 0.08s linear;
     }
 
-    /* Hyper-Cyber Glassmorphism 2.0 Card */
+    /* Crisp Hardware-Grade Hairline Frame */
     .bento-card {
       position: relative;
-      background: rgba(10, 11, 20, 0.64);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 26px;
-      box-shadow: 0 26px 65px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 24px 64px -28px rgba(0, 0, 0, 0.78);
     }
 
     .bento-card::before {
       content: "";
       position: absolute;
-      inset: -1px;
-      border-radius: 27px;
+      inset: 0;
+      border-radius: 20px;
       padding: 1px;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.7), rgba(34, 211, 238, 0.28), rgba(236, 72, 153, 0.55));
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.04) 38%,
+        rgba(245, 158, 11, 0.18) 100%
+      );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
-      opacity: 0.85;
     }
 
+    /* Brushed metallic / chamfered avatar ring */
     .rgb-ring {
       position: relative;
       border-radius: 9999px;
-      padding: 3.5px;
-      background: conic-gradient(from 0deg, #8b5cf6, #22d3ee, #ec4899, #8b5cf6);
-      animation: spinRing 5.5s linear infinite;
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.45);
+      padding: 2px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.65), rgba(148, 163, 184, 0.22) 48%, rgba(245, 158, 11, 0.65));
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.85);
     }
     .rgb-ring > .rgb-inner {
       border-radius: 9999px;
-      background: #090a12;
-      padding: 2.5px;
-      animation: spinRing 5.5s linear infinite reverse;
-    }
-    @keyframes spinRing { to { transform: rotate(360deg); } }
-
-    /* Nút mạng xã hội kính mờ phát sáng neon */
-    .social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #e4e4e7;
-      transition: all 0.22s ease;
-    }
-    .social-pill:active { transform: scale(0.96); }
-    .social-discord:hover {
-      background: rgba(88, 101, 242, 0.22);
-      border-color: rgba(88, 101, 242, 0.8);
-      color: #fff;
-      box-shadow: 0 0 20px rgba(88, 101, 242, 0.5);
-    }
-    .social-facebook:hover {
-      background: rgba(24, 119, 242, 0.22);
-      border-color: rgba(24, 119, 242, 0.8);
-      color: #fff;
-      box-shadow: 0 0 20px rgba(24, 119, 242, 0.5);
-    }
-    .social-zalo:hover {
-      background: rgba(0, 104, 255, 0.22);
-      border-color: rgba(0, 104, 255, 0.8);
-      color: #fff;
-      box-shadow: 0 0 20px rgba(0, 104, 255, 0.5);
+      background: #0b0d13;
+      padding: 2px;
     }
 
     .product-card {
       position: relative;
-      background: linear-gradient(160deg, rgba(16, 18, 32, 0.72), rgba(8, 9, 17, 0.8));
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(16, 18, 26, 0.82) 0%, rgba(10, 11, 16, 0.9) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
       overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.22s ease;
       transform-style: preserve-3d;
       will-change: transform;
     }
@@ -230,23 +197,39 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(139, 92, 246, 0.2),
-        rgba(34, 211, 238, 0.08) 40%,
-        transparent 72%
+        360px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.07),
+        transparent 68%
       );
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
       pointer-events: none;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .product-card:hover {
-        border-color: rgba(167, 139, 250, 0.65);
-        box-shadow: 0 22px 48px -14px rgba(109, 40, 217, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.2);
+        border-color: var(--hairline-strong);
+        box-shadow:
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+          0 20px 44px -18px rgba(0, 0, 0, 0.88);
       }
       .product-card:hover::after { opacity: 1; }
     }
+
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f4f4f6 0%, #d4d4d8 100%);
+      color: #090a0f !important;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .shimmer-btn::before { display: none; }
+    .shimmer-btn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+      box-shadow: 0 10px 24px -10px rgba(255, 255, 255, 0.35);
+    }
+    .shimmer-btn:active { transform: scale(0.98); }
 
     .shimmer-btn {
       position: relative;
@@ -302,10 +285,69 @@
       0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
       100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.2); opacity: 0; }
     }
+
+    /* Studio Film Grain & Registration Marks */
+    .studio-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .studio-marks {
+      position: relative;
+    }
+    .studio-marks::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.28) 8px, transparent 8px) 0 0 / 12px 1px no-repeat,
+        linear-gradient(to bottom, rgba(255,255,255,0.28) 8px, transparent 8px) 0 0 / 1px 12px no-repeat,
+        linear-gradient(to left, rgba(245,158,11,0.38) 8px, transparent 8px) 100% 100% / 12px 1px no-repeat,
+        linear-gradient(to top, rgba(245,158,11,0.38) 8px, transparent 8px) 100% 100% / 12px 1px no-repeat;
+      opacity: 0.7;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .social-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+    }
+    .social-pill[data-brand="discord"]:hover { border-color: rgba(88, 101, 242, 0.65); box-shadow: 0 10px 24px -12px rgba(88, 101, 242, 0.55); }
+    .social-pill[data-brand="facebook"]:hover { border-color: rgba(24, 119, 242, 0.65); box-shadow: 0 10px 24px -12px rgba(24, 119, 242, 0.55); }
+    .social-pill[data-brand="zalo"]:hover { border-color: rgba(0, 104, 255, 0.65); box-shadow: 0 10px 24px -12px rgba(0, 104, 255, 0.55); }
+
+    .tabular-price { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   </style>
 </head>
 <body class="selection:bg-violet-500/30 selection:text-cyan-200">
-  <!-- Fullscreen Video Background Layer -->
+  <!--
+    ================================================================
+    🎬 ĐƯA VIDEO BACKGROUND CỦA BẠN VÀO ĐÂY:
+    Thay link src="" ở thẻ <video id="bg-video"> bên dưới bằng:
+    - Tên file video cùng thư mục: src="bg.mp4"
+    - Hoặc link video MP4 trực tiếp: src="https://.../video.mp4"
+    (Bạn cũng có thể dán trực tiếp trong Admin Panel -> Kênh & Bio)
+    ================================================================
+  -->
   <div id="bg-video-wrap">
     <video id="bg-video" autoplay loop muted playsinline preload="auto">
       <source id="bg-video-source" src="" type="video/mp4" />
@@ -313,47 +355,47 @@
   </div>
   <div id="bg-video-overlay"></div>
 
-  <!-- Top Progress & Ambient Layers -->
   <div id="scroll-progress"></div>
   <div class="aurora-blob aurora-1"></div>
   <div class="aurora-blob aurora-2"></div>
   <div class="aurora-blob aurora-3"></div>
   <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+  <div class="studio-grain"></div>
   <canvas id="particle-canvas"></canvas>
 
   <main class="relative z-10 mx-auto w-full max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-16">
-    <!-- PROFILE BENTO CARD -->
-    <section class="bento-card overflow-hidden mb-5 sm:mb-7">
-      <!-- Banner (z-0) -->
+    <!-- PROFILE HEADER (ĐÃ FIX LỖI BANNER ĐÈ CHỮ TRÊN MÁY TÍNH) -->
+    <section class="bento-card studio-marks overflow-hidden mb-5 sm:mb-7">
       <div class="relative z-0 h-28 sm:h-40 w-full bg-gradient-to-r from-violet-950/85 via-[#151332]/85 to-cyan-950/75 overflow-hidden">
         <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(circle at 18% 55%, rgba(139,92,246,0.65), transparent 50%), radial-gradient(circle at 82% 28%, rgba(34,211,238,0.5), transparent 50%);"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0d16]/75 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#090b10]/85 via-[#090b10]/20 to-transparent"></div>
+        <div class="hidden sm:flex items-center gap-2.5 absolute top-4 left-5 z-10 font-mono text-[11px] tracking-[0.18em] uppercase text-zinc-300/80 bg-black/45 border border-white/10 rounded-full px-3 py-1 backdrop-blur-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span>STUDIO ARCHIVE // 2026</span>
+        </div>
         <div class="absolute top-3 right-3 sm:top-4 sm:right-4 flex items-center gap-2 z-10">
-          <button id="btn-wishlist" onclick="toggleWishlistFilter()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition min-h-[38px]">
+          <button id="btn-wishlist" onclick="toggleWishlistFilter()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition min-h-[36px]">
             <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400"></i>
             <span>Đã lưu</span>
             <span id="wishlist-count" class="rounded-full bg-rose-500/25 text-rose-200 px-1.5 py-0.2 text-[11px]">0</span>
           </button>
-          <button onclick="shareBio()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition min-h-[38px]">
+          <button onclick="shareBio()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition min-h-[36px]">
             <i data-lucide="share-2" class="w-3.5 h-3.5 text-cyan-300"></i>
             <span class="hidden sm:inline">Chia sẻ</span>
           </button>
         </div>
       </div>
 
-      <!-- Content Wrapper (relative z-10, pt-0) - CHỈ avatar nhô lên trên banner -->
+      <!-- relative z-10 & chỉ để avatar nhô lên trên banner, text luôn nằm gọn bên dưới -->
       <div class="relative z-10 px-4 sm:px-7 pt-0 pb-5 sm:pb-7">
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5 min-w-0">
-            <!-- Avatar RGB -->
             <div class="rgb-ring w-24 h-24 sm:w-28 sm:h-28 shrink-0 -mt-12 sm:-mt-14 shadow-2xl">
               <div class="rgb-inner w-full h-full">
                 <img id="profile-avatar" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" alt="FPS Pro Avatar" class="w-full h-full object-cover rounded-full" />
               </div>
             </div>
-
-            <!-- Text block nằm hoàn toàn bên dưới banner -->
-            <div class="space-y-2 pt-2 sm:pt-4 min-w-0">
+            <div class="space-y-1.5 pt-1 sm:pt-3.5 min-w-0">
               <div class="flex items-center gap-2.5 flex-wrap">
                 <h1 id="profile-name" onclick="handleBrandTap()" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white cursor-pointer select-none leading-tight">FPS Pro</h1>
                 <span class="inline-flex items-center gap-1 rounded-full bg-cyan-400/15 border border-cyan-300/35 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-200 whitespace-nowrap">
@@ -363,33 +405,24 @@
               <p id="profile-bio" class="text-sm sm:text-[15px] text-zinc-300 max-w-2xl leading-relaxed">
                 Build PC tối ưu P/P • Cấu hình Build PC sẵn • VGA, CPU & Gaming Gear test thực chiến.
               </p>
-
-              <!-- Social Links: Discord, Facebook, Zalo -->
-              <div class="flex flex-wrap items-center gap-2 pt-1">
-                <a id="social-link-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-pill social-discord min-h-[40px]">
-                  <svg class="w-4 h-4 shrink-0 text-[#5865F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                  </svg>
+              <div id="social-links" class="flex items-center gap-2 flex-wrap pt-1">
+                <a id="link-discord" data-brand="discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg class="w-4 h-4 text-[#7289da]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                   <span>Discord</span>
                 </a>
-                <a id="social-link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill social-facebook min-h-[40px]">
-                  <svg class="w-4 h-4 shrink-0 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
+                <a id="link-facebook" data-brand="facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg class="w-4 h-4 text-[#3b82f6]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.563 9.875v-6.988H7.898V12h2.539V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.887h-2.33v6.988A10.003 10.003 0 0 0 22 12z"/></svg>
                   <span>Facebook</span>
                 </a>
-                <a id="social-link-zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="social-pill social-zalo min-h-[40px]">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect width="32" height="32" rx="9" fill="#0068FF"/>
-                    <text x="16" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.3">Zalo</text>
-                  </svg>
+                <a id="link-zalo" data-brand="zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg class="w-4 h-4 text-[#38bdf8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.915 1.454 5.515 3.726 7.212-.163 1.326-.562 2.426-.618 2.572a.45.45 0 0 0 .645.545c1.547-.782 2.87-1.61 3.728-2.203.816.212 1.662.326 2.521.326 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm-1.1 11.45H7.25a.55.55 0 0 1-.48-.82l2.78-4.88H7.5a.55.55 0 1 1 0-1.1h3.35a.55.55 0 0 1 .48.82l-2.78 4.88h2.37a.55.55 0 1 1 0 1.1zm3.4 0h-1.1V8.65a.55.55 0 1 1 1.1 0v4.8zm2.65.05a1.85 1.85 0 1 1 0-3.7 1.85 1.85 0 0 1 0 3.7z"/></svg>
                   <span>Zalo</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 shrink-0 pt-1 sm:pt-4">
+          <div class="flex items-center gap-2.5 shrink-0 sm:pt-3.5">
             <button onclick="openSubscribeModal()" class="shimmer-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white min-h-[44px]">
               <i data-lucide="bell-ring" class="w-4 h-4"></i>
               <span>Nhận Deal Mới</span>
@@ -397,7 +430,6 @@
           </div>
         </div>
 
-        <!-- 3 Bento Stats -->
         <div class="mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
           <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-3 sm:px-4 py-2.5 sm:py-3">
             <div id="stat-1-val" class="font-display text-base sm:text-xl font-bold text-white">50+ Gear</div>
@@ -415,59 +447,43 @@
       </div>
     </section>
 
-    <!-- FILTER & SEARCH -->
+    <!-- FILTER & SEARCH (ĐÃ FIX CẮT CHỮ COMBO SINH VIÊN TRÊN MÁY TÍNH) -->
     <section class="mb-5 sm:mb-6 space-y-3">
       <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-        <!-- Mobile scroll ngang, PC xuống dòng gọn gàng không bao giờ cắt chữ -->
         <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto lg:overflow-visible lg:flex-wrap no-scrollbar pb-1 lg:pb-0 min-w-0"></div>
 
         <div class="relative w-full lg:w-64 xl:w-72 shrink-0">
           <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Tìm PC, VGA, CPU, gear..." class="w-full rounded-xl bg-black/45 backdrop-blur-md border border-white/12 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-400/70 min-h-[44px]" />
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Tìm PC, VGA, CPU, gear..." class="w-full rounded-xl bg-black/45 backdrop-blur-md border border-white/12 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-400/70 min-h-[42px]" />
         </div>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <span class="text-xs text-zinc-400 shrink-0 mr-1">Tầm giá:</span>
-        <button data-price="all" onclick="setPriceFilter('all')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">Tất cả</button>
-        <button data-price="under-500" onclick="setPriceFilter('under-500')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">Dưới 500K</button>
-        <button data-price="500-2m" onclick="setPriceFilter('500-2m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">500K - 2TR</button>
-        <button data-price="2m-10m" onclick="setPriceFilter('2m-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">2TR - 10TR</button>
-        <button data-price="over-10m" onclick="setPriceFilter('over-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">Trên 10TR</button>
+        <button data-price="all" onclick="setPriceFilter('all')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0">Tất cả</button>
+        <button data-price="under-500" onclick="setPriceFilter('under-500')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0">Dưới 500K</button>
+        <button data-price="500-2m" onclick="setPriceFilter('500-2m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0">500K - 2TR</button>
+        <button data-price="2m-10m" onclick="setPriceFilter('2m-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0">2TR - 10TR</button>
+        <button data-price="over-10m" onclick="setPriceFilter('over-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0">Trên 10TR</button>
       </div>
     </section>
 
-    <!-- PRODUCT GRID -->
     <section id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
 
     <div id="empty-state" class="hidden bento-card p-10 text-center mt-4">
       <i data-lucide="package-search" class="w-10 h-10 text-zinc-500 mx-auto mb-3"></i>
       <p class="text-base font-semibold text-white">Không tìm thấy sản phẩm phù hợp</p>
       <p class="text-sm text-zinc-400 mt-1">Thử đổi danh mục, mức giá hoặc từ khóa tìm kiếm.</p>
-      <button onclick="resetFilters()" class="mt-4 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2 text-sm font-medium text-white transition min-h-[44px]">Đặt lại bộ lọc</button>
+      <button onclick="resetFilters()" class="mt-4 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2 text-sm font-medium text-white transition">Đặt lại bộ lọc</button>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+    <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
       <p>© <span id="year"></span> FPS Pro — Link-in-Bio Affiliate Build PC & Gaming Gear.</p>
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-2">
-          <a id="footer-link-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#5865F2] hover:bg-[#5865F2]/20 hover:border-[#5865F2]/75 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          </a>
-          <a id="footer-link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#1877F2] hover:bg-[#1877F2]/20 hover:border-[#1877F2]/75 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          </a>
-          <a id="footer-link-zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" aria-label="Zalo" class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center hover:bg-[#0068FF]/20 hover:border-[#0068FF]/75 transition">
-            <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#0068FF"/><text x="16" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.3">Zalo</text></svg>
-          </a>
-        </div>
-        <div id="admin-trigger-wrap" class="hidden">
-          <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/30 px-3 py-1.5 text-violet-200 font-medium transition min-h-[36px]">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            <span>Quản lý</span>
-          </button>
-        </div>
+      <div id="admin-trigger-wrap" class="hidden">
+        <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/30 px-3 py-1.5 text-violet-200 font-medium transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Quản lý</span>
+        </button>
       </div>
     </footer>
   </main>
@@ -491,8 +507,8 @@
       <h3 class="font-display text-xl font-bold text-white">Nhận Deal PC & Gear Mới</h3>
       <p class="text-sm text-zinc-400 mt-1">Để lại email hoặc Zalo để không bỏ lỡ mã giảm giá Shopee/TikTok.</p>
       <form onsubmit="submitSubscribe(event)" class="mt-4 space-y-3">
-        <input type="text" required placeholder="Email hoặc số Zalo của bạn..." class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400 min-h-[44px]" />
-        <button type="submit" class="shimmer-btn w-full rounded-xl py-2.5 text-sm font-semibold text-white min-h-[44px]">Đăng ký ngay</button>
+        <input type="text" required placeholder="Email hoặc số Zalo của bạn..." class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        <button type="submit" class="shimmer-btn w-full rounded-xl py-2.5 text-sm font-semibold text-white">Đăng ký ngay</button>
       </form>
     </div>
   </div>
@@ -512,7 +528,7 @@
       <form onsubmit="verifyPin(event)" class="mt-4 space-y-3">
         <input id="pin-input" type="password" inputmode="numeric" maxlength="12" required placeholder="••••" class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-4 py-3 text-center text-lg tracking-[0.4em] text-white focus:outline-none focus:border-violet-400" />
         <p id="pin-error" class="hidden text-xs text-rose-400">Mã PIN không chính xác.</p>
-        <button type="submit" class="shimmer-btn w-full rounded-xl py-2.5 text-sm font-semibold text-white min-h-[44px]">Mở bảng quản lý</button>
+        <button type="submit" class="shimmer-btn w-full rounded-xl py-2.5 text-sm font-semibold text-white">Mở bảng quản lý</button>
       </form>
     </div>
   </div>
@@ -523,7 +539,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
         <div>
           <h3 class="font-display text-xl font-bold text-white">Admin Panel — FPS Pro</h3>
-          <p class="text-xs text-zinc-400">Thêm, sửa, nhân bản sản phẩm, đổi video nền, link MXH & xuất JSON lưu vĩnh viễn.</p>
+          <p class="text-xs text-zinc-400">Thêm, sửa, nhân bản sản phẩm, đổi video nền & xuất JSON lưu vĩnh viễn.</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="lockAdminSession()" class="rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 px-3 py-1.5 text-xs font-medium text-rose-200 transition">Khóa ngay</button>
@@ -537,7 +553,6 @@
         <button data-tab="backup" onclick="switchAdminTab('backup')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold transition shrink-0">Sao lưu JSON</button>
       </div>
 
-      <!-- Tab 1: Sản phẩm -->
       <div id="admin-tab-products" class="space-y-5">
         <form id="product-form" onsubmit="saveProductForm(event)" class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -566,13 +581,12 @@
             <input id="prod-link" required placeholder="Link Affiliate Shopee / TikTok..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
             <textarea id="prod-desc" rows="2" placeholder="Đánh giá thực tế / chi tiết cấu hình..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2"></textarea>
           </div>
-          <button type="submit" class="shimmer-btn rounded-xl px-5 py-2.5 text-sm font-semibold text-white min-h-[44px]">Lưu sản phẩm</button>
+          <button type="submit" class="shimmer-btn rounded-xl px-5 py-2.5 text-sm font-semibold text-white">Lưu sản phẩm</button>
         </form>
 
         <div id="admin-product-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- Tab 2: Kênh, Bio & Video Nền -->
       <div id="admin-tab-profile" class="hidden space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="cfg-name" placeholder="Tên kênh" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
@@ -581,20 +595,9 @@
             <label class="text-xs text-cyan-300 font-medium">Link Video Background (.mp4 trực tiếp hoặc đường dẫn file, VD: bg.mp4)</label>
             <input id="cfg-video" placeholder="VD: bg.mp4 hoặc https://.../background.mp4" class="w-full rounded-xl bg-black/40 border border-cyan-400/35 px-3 py-2 text-sm text-white" />
           </div>
-          <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="space-y-1">
-              <label class="text-[11px] text-[#818cf8] font-medium">Discord URL</label>
-              <input id="cfg-discord" placeholder="https://discord.gg/..." class="w-full rounded-xl bg-black/40 border border-[#5865F2]/40 px-3 py-2 text-xs text-white" />
-            </div>
-            <div class="space-y-1">
-              <label class="text-[11px] text-[#60a5fa] font-medium">Facebook URL</label>
-              <input id="cfg-facebook" placeholder="https://facebook.com/..." class="w-full rounded-xl bg-black/40 border border-[#1877F2]/40 px-3 py-2 text-xs text-white" />
-            </div>
-            <div class="space-y-1">
-              <label class="text-[11px] text-[#38bdf8] font-medium">Zalo URL</label>
-              <input id="cfg-zalo" placeholder="https://zalo.me/..." class="w-full rounded-xl bg-black/40 border border-[#0068FF]/40 px-3 py-2 text-xs text-white" />
-            </div>
-          </div>
+          <input id="cfg-discord" placeholder="Link Discord (VD: https://discord.gg/...)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="cfg-facebook" placeholder="Link Facebook (VD: https://fb.com/...)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="cfg-zalo" placeholder="Link Zalo (VD: https://zalo.me/...)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
           <textarea id="cfg-bio" rows="2" placeholder="Bio mô tả" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2"></textarea>
           <input id="cfg-s1v" placeholder="Stat 1 Value" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
           <input id="cfg-s1l" placeholder="Stat 1 Label" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
@@ -603,23 +606,21 @@
           <input id="cfg-s3v" placeholder="Stat 3 Value" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
           <input id="cfg-s3l" placeholder="Stat 3 Label" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
         </div>
-        <button onclick="saveProfileForm()" class="shimmer-btn rounded-xl px-5 py-2.5 text-sm font-semibold text-white min-h-[44px]">Cập nhật kênh, MXH & Video</button>
+        <button onclick="saveProfileForm()" class="shimmer-btn rounded-xl px-5 py-2.5 text-sm font-semibold text-white">Cập nhật kênh & Video</button>
       </div>
 
-      <!-- Tab 3: Sao lưu JSON -->
       <div id="admin-tab-backup" class="hidden space-y-3">
         <p class="text-xs text-zinc-400">Copy JSON để dán đè vào <code class="text-cyan-300">defaultProducts</code> trong file <code class="text-cyan-300">index.html</code> giúp mọi người đều thấy dữ liệu mới.</p>
         <textarea id="json-backup-area" rows="10" class="w-full rounded-xl bg-black/50 border border-white/15 p-3 text-xs font-mono text-emerald-300"></textarea>
         <div class="flex flex-wrap gap-2">
-          <button onclick="copyJsonBackup()" class="rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2 text-xs font-semibold text-white min-h-[40px]">Copy JSON</button>
-          <button onclick="importJsonBackup()" class="rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2 text-xs font-semibold text-white min-h-[40px]">Import từ ô trên</button>
-          <button onclick="restoreDefaults()" class="rounded-xl bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-zinc-200 min-h-[40px]">Khôi phục mặc định</button>
+          <button onclick="copyJsonBackup()" class="rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2 text-xs font-semibold text-white">Copy JSON</button>
+          <button onclick="importJsonBackup()" class="rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2 text-xs font-semibold text-white">Import từ ô trên</button>
+          <button onclick="restoreDefaults()" class="rounded-xl bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-zinc-200">Khôi phục mặc định</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
     <div class="rounded-full bg-zinc-900/95 border border-cyan-400/40 px-4 py-2 text-xs sm:text-sm font-medium text-white shadow-xl flex items-center gap-2">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-300"></i>
@@ -630,7 +631,7 @@
   <script>
     const ADMIN_PIN = '1204';
     const STORAGE_KEY_PRODUCTS = 'fpspro_products_v5';
-    const STORAGE_KEY_PROFILE = 'fpspro_profile_v7';
+    const STORAGE_KEY_PROFILE = 'fpspro_profile_v6';
     const STORAGE_KEY_WISHLIST = 'fpspro_wishlist_v5';
     const SESSION_KEY_AUTH = 'fpspro_admin_auth_v5';
 
@@ -641,9 +642,11 @@
       bio: 'Build PC tối ưu P/P • Cấu hình Build PC sẵn • VGA, CPU & Gaming Gear test thực chiến.',
       avatar: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80',
       bgVideo: '',
-      discordUrl: 'https://discord.com',
-      facebookUrl: 'https://facebook.com',
-      zaloUrl: 'https://zalo.me',
+      socials: {
+        discord: 'https://discord.com',
+        facebook: 'https://facebook.com',
+        zalo: 'https://zalo.me'
+      },
       stats: [
         { val: '50+ Gear', lbl: 'Đã test thực tế' },
         { val: '100% Aff', lbl: 'Link gian hàng uy tín' },
@@ -789,29 +792,6 @@
       return Math.round(((o - p) / o) * 100);
     }
 
-    function copyTextSafe(text) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
-      } catch {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch {}
-      ta.remove();
-    }
-
     function showToast(msg) {
       const el = document.getElementById('toast');
       document.getElementById('toast-text').textContent = msg;
@@ -865,17 +845,17 @@
         document.getElementById(`stat-${i + 1}-val`).textContent = stats[i]?.val || '';
         document.getElementById(`stat-${i + 1}-lbl`).textContent = stats[i]?.lbl || '';
       }
-      const dUrl = profile.discordUrl || defaultProfile.discordUrl;
-      const fUrl = profile.facebookUrl || defaultProfile.facebookUrl;
-      const zUrl = profile.zaloUrl || defaultProfile.zaloUrl;
-      document.getElementById('social-link-discord').href = dUrl;
-      document.getElementById('social-link-facebook').href = fUrl;
-      document.getElementById('social-link-zalo').href = zUrl;
-      document.getElementById('footer-link-discord').href = dUrl;
-      document.getElementById('footer-link-facebook').href = fUrl;
-      document.getElementById('footer-link-zalo').href = zUrl;
-
       document.getElementById('wishlist-count').textContent = wishlist.length;
+      const soc = profile.socials || defaultProfile.socials;
+      const setHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (url) { el.href = url; el.classList.remove('hidden'); }
+        else { el.classList.add('hidden'); }
+      };
+      setHref('link-discord', soc.discord);
+      setHref('link-facebook', soc.facebook);
+      setHref('link-zalo', soc.zalo);
       applyBgVideo();
     }
 
@@ -884,8 +864,8 @@
       wrap.innerHTML = CATEGORIES.map(cat => {
         const active = !wishlistOnly && activeCategory === cat;
         return `
-          <button onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
-            class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium border transition shrink-0 whitespace-nowrap min-h-[40px] ${
+          <button onclick="setCategory('${cat.replace(/'/g, "\'")}')"
+            class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium border transition shrink-0 whitespace-nowrap min-h-[38px] ${
               active
                 ? 'bg-violet-600/90 border-violet-400/60 text-white shadow-lg shadow-violet-900/40'
                 : 'bg-black/40 backdrop-blur-md border-white/10 text-zinc-300 hover:bg-white/[0.12]'
@@ -1002,7 +982,7 @@
           <article class="product-card flex flex-col justify-between p-3.5 sm:p-4" data-tilt>
             <div>
               <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-900 mb-3.5">
-                <img src="${p.imageUrl || 'https://placehold.co/800x500/0f172a/22d3ee?text=FPS+Pro'}" onerror="this.src='https://placehold.co/800x500/0f172a/22d3ee?text=FPS+Pro'" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+                <img src="${p.imageUrl || 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
                 <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
                   <span class="rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-200">${p.category}</span>
                   ${p.badge ? `<span class="rounded-full bg-violet-600/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">${p.badge}</span>` : ''}
@@ -1019,7 +999,7 @@
 
             <div class="mt-4 pt-3 border-t border-white/[0.08]">
               <div class="flex items-baseline gap-2 mb-3">
-                <span class="font-display text-lg font-bold text-cyan-300">${p.price}</span>
+                <span class="font-mono tabular-price text-lg font-bold text-white">${p.price}</span>
                 ${p.oldPrice ? `<span class="text-xs text-zinc-500 line-through">${p.oldPrice}</span>` : ''}
               </div>
               <div class="flex items-center gap-2">
@@ -1065,7 +1045,7 @@
       const specs = (p.specs || []).map(s => `<span class="rounded-full bg-violet-500/15 border border-violet-400/30 px-2.5 py-1 text-xs text-violet-200">${s}</span>`).join('');
       document.getElementById('quickview-content').innerHTML = `
         <div class="aspect-[16/9] w-full rounded-xl overflow-hidden bg-zinc-900 mb-4">
-          <img src="${p.imageUrl || 'https://placehold.co/800x450/0f172a/22d3ee?text=FPS+Pro'}" onerror="this.src='https://placehold.co/800x450/0f172a/22d3ee?text=FPS+Pro'" alt="${p.name}" class="w-full h-full object-cover" />
+          <img src="${p.imageUrl || ''}" alt="${p.name}" class="w-full h-full object-cover" />
         </div>
         <div class="flex items-center gap-2 text-xs text-cyan-300 font-semibold mb-1">${p.category}${p.badge ? ` • ${p.badge}` : ''}</div>
         <h3 class="font-display text-xl sm:text-2xl font-bold text-white">${p.name}</h3>
@@ -1081,10 +1061,10 @@
               <div class="text-[11px] text-zinc-400">Mã giảm giá</div>
               <div class="font-mono text-sm font-bold text-cyan-200">${p.coupon}</div>
             </div>
-            <button onclick="copyCoupon('${p.coupon}', event)" class="rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 px-3 py-1.5 text-xs font-semibold text-cyan-100 min-h-[38px]">Copy mã</button>
+            <button onclick="copyCoupon('${p.coupon}', event)" class="rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 px-3 py-1.5 text-xs font-semibold text-cyan-100">Copy mã</button>
           </div>
         ` : ''}
-        <a href="${p.link || '#'}" target="_blank" rel="noopener noreferrer" class="shimmer-btn mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white min-h-[44px]">
+        <a href="${p.link || '#'}" target="_blank" rel="noopener noreferrer" class="shimmer-btn mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white">
           <span>Đi tới link Affiliate</span>
           <i data-lucide="external-link" class="w-4 h-4"></i>
         </a>
@@ -1102,13 +1082,13 @@
     }
 
     function copyCoupon(code, ev) {
-      copyTextSafe(code);
+      navigator.clipboard?.writeText(code);
       if (ev) spawnConfetti(ev.clientX, ev.clientY);
       showToast(`Đã copy mã ${code}`);
     }
 
     function shareBio() {
-      copyTextSafe(window.location.href);
+      navigator.clipboard?.writeText(window.location.href);
       showToast('Đã sao chép link Bio FPS Pro');
     }
 
@@ -1306,9 +1286,10 @@
       document.getElementById('cfg-name').value = profile.name || '';
       document.getElementById('cfg-avatar').value = profile.avatar || '';
       document.getElementById('cfg-video').value = profile.bgVideo || '';
-      document.getElementById('cfg-discord').value = profile.discordUrl || '';
-      document.getElementById('cfg-facebook').value = profile.facebookUrl || '';
-      document.getElementById('cfg-zalo').value = profile.zaloUrl || '';
+      const soc = profile.socials || defaultProfile.socials;
+      document.getElementById('cfg-discord').value = soc.discord || '';
+      document.getElementById('cfg-facebook').value = soc.facebook || '';
+      document.getElementById('cfg-zalo').value = soc.zalo || '';
       document.getElementById('cfg-bio').value = profile.bio || '';
       const s = profile.stats || defaultProfile.stats;
       document.getElementById('cfg-s1v').value = s[0]?.val || '';
@@ -1324,9 +1305,11 @@
         name: document.getElementById('cfg-name').value.trim() || 'FPS Pro',
         avatar: document.getElementById('cfg-avatar').value.trim(),
         bgVideo: document.getElementById('cfg-video').value.trim(),
-        discordUrl: document.getElementById('cfg-discord').value.trim() || defaultProfile.discordUrl,
-        facebookUrl: document.getElementById('cfg-facebook').value.trim() || defaultProfile.facebookUrl,
-        zaloUrl: document.getElementById('cfg-zalo').value.trim() || defaultProfile.zaloUrl,
+        socials: {
+          discord: document.getElementById('cfg-discord').value.trim(),
+          facebook: document.getElementById('cfg-facebook').value.trim(),
+          zalo: document.getElementById('cfg-zalo').value.trim()
+        },
         bio: document.getElementById('cfg-bio').value.trim(),
         stats: [
           { val: document.getElementById('cfg-s1v').value.trim(), lbl: document.getElementById('cfg-s1l').value.trim() },
@@ -1336,12 +1319,12 @@
       };
       localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profile));
       renderProfile();
-      showToast('Đã cập nhật kênh, MXH & video nền');
+      showToast('Đã cập nhật kênh & video nền');
     }
 
     function copyJsonBackup() {
       const text = document.getElementById('json-backup-area').value;
-      copyTextSafe(text);
+      navigator.clipboard?.writeText(text);
       showToast('Đã copy JSON');
     }
 
@@ -1395,7 +1378,7 @@
           if (a.y < 0 || a.y > h) a.vy *= -1;
           ctx.beginPath();
           ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(167, 139, 250, 0.4)';
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.28)';
           ctx.fill();
 
           for (let j = i + 1; j < dots.length; j++) {
@@ -1405,7 +1388,7 @@
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
               ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 110) * 0.12})`;
+              ctx.strokeStyle = `rgba(245, 158, 11, ${(1 - dist / 110) * 0.12})`;
               ctx.lineWidth = 0.7;
               ctx.stroke();
             }
