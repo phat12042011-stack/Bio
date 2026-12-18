@@ -32,12 +32,12 @@
       --bg-base: #07090e;
       --surface-card: #0f131d;
       --surface-elevated: #151b29;
-      --hairline: rgba(255, 255, 255, 0.08);
-      --hairline-strong: rgba(255, 255, 255, 0.18);
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.16);
-      --accent-glow: rgba(245, 158, 11, 0.35);
-      --accent-2: #38bdf8;
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.22);
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.14);
+      --accent-glow: rgba(255, 255, 255, 0.32);
+      --accent-2: #cbd5e1;
     }
 
     * { box-sizing: border-box; }
@@ -46,7 +46,7 @@
     body {
       margin: 0;
       background-color: var(--bg-base);
-      color: #f1f5f9;
+      color: #f8fafc;
       font-family: 'Be Vietnam Pro', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
@@ -59,17 +59,17 @@
       overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(920px 540px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(920px 540px at 12% -8%, rgba(255, 255, 255, 0.11), transparent 62%),
         radial-gradient(840px 520px at 88% 8%, var(--accent-soft), transparent 60%),
-        radial-gradient(700px 480px at 50% 100%, rgba(99, 102, 241, 0.10), transparent 65%),
-        linear-gradient(180deg, #0b0f18 0%, #06080c 100%);
+        radial-gradient(700px 480px at 50% 100%, rgba(148, 163, 184, 0.09), transparent 65%),
+        linear-gradient(180deg, #0b0e15 0%, #06080c 100%);
     }
     #bg-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       opacity: 0.38;
-      filter: saturate(0.8) contrast(1.06) brightness(0.75);
+      filter: saturate(0.75) contrast(1.06) brightness(0.75);
     }
     #bg-video-overlay {
       position: fixed;
@@ -84,33 +84,33 @@
     }
 
     .studio-card {
-      background: linear-gradient(180deg, rgba(16, 21, 33, 0.86) 0%, rgba(11, 14, 22, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(16, 21, 33, 0.88) 0%, rgba(10, 13, 20, 0.94) 100%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--hairline);
       border-radius: 22px;
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-        0 24px 60px -28px rgba(0, 0, 0, 0.88);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.10),
+        0 24px 60px -28px rgba(0, 0, 0, 0.9);
     }
 
     .header-banner {
       background:
-        radial-gradient(600px 200px at 20% 50%, var(--accent-soft), transparent 70%),
-        radial-gradient(500px 200px at 85% 30%, rgba(56, 189, 248, 0.16), transparent 70%),
-        linear-gradient(120deg, #111827 0%, #172033 50%, #0f172a 100%);
+        radial-gradient(620px 220px at 20% 50%, var(--accent-soft), transparent 70%),
+        radial-gradient(520px 220px at 85% 30%, rgba(255, 255, 255, 0.11), transparent 70%),
+        linear-gradient(120deg, #11151f 0%, #1b2230 50%, #0e131c 100%);
     }
 
     .avatar-ring {
       border-radius: 9999px;
       padding: 3px;
       background: linear-gradient(145deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 28px -6px var(--accent-glow);
+      box-shadow: 0 0 28px -8px var(--accent-glow);
     }
 
     .sponsor-card {
       background: linear-gradient(180deg, rgba(18, 24, 38, 0.92) 0%, rgba(11, 15, 24, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 18px;
       overflow: hidden;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
@@ -147,9 +147,9 @@
       gap: 7px;
       padding: 7px 13px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #f1f5f9;
       font-size: 12.5px;
       font-weight: 500;
       white-space: nowrap;
@@ -163,14 +163,14 @@
     }
 
     .accent-btn {
-      background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #e2e8f0 100%);
       color: #090b10;
       font-weight: 700;
-      box-shadow: 0 10px 24px -10px var(--accent-glow);
+      box-shadow: 0 10px 24px -12px var(--accent-glow);
       transition: all 0.2s ease;
     }
     .accent-btn:hover {
-      filter: brightness(1.08);
+      filter: brightness(0.96);
       transform: translateY(-1px);
     }
 
@@ -211,8 +211,8 @@
   <main class="relative z-10 mx-auto w-full max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-16">
     <!-- PROFILE HEADER -->
     <section class="studio-card overflow-hidden mb-6">
-      <div class="relative h-28 sm:h-40 w-full header-banner border-b border-white/[0.06]">
-        <div class="hidden sm:flex items-center gap-2 absolute top-4 left-5 font-mono text-[11px] tracking-[0.18em] uppercase accent-text bg-black/55 border accent-border rounded-full px-3.5 py-1.5 backdrop-blur-md">
+      <div class="relative h-28 sm:h-40 w-full header-banner border-b border-white/[0.08]">
+        <div class="hidden sm:flex items-center gap-2 absolute top-4 left-5 font-mono text-[11px] tracking-[0.18em] uppercase accent-text bg-black/60 border accent-border rounded-full px-3.5 py-1.5 backdrop-blur-md">
           <span class="w-2 h-2 rounded-full" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
           <span>STUDIO ARCHIVE // 2026</span>
         </div>
@@ -247,13 +247,13 @@
               </p>
               <div class="flex items-center gap-2 flex-wrap pt-0.5">
                 <a id="link-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <i data-lucide="message-square" class="w-3.5 h-3.5 text-indigo-400"></i> Discord
+                  <i data-lucide="message-square" class="w-3.5 h-3.5 text-slate-200"></i> Discord
                 </a>
                 <a id="link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i> Facebook
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-200"></i> Facebook
                 </a>
                 <a id="link-zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <i data-lucide="phone" class="w-3.5 h-3.5 text-cyan-400"></i> Zalo
+                  <i data-lucide="phone" class="w-3.5 h-3.5 text-slate-200"></i> Zalo
                 </a>
               </div>
             </div>
@@ -267,10 +267,10 @@
           </div>
           <div class="rounded-2xl accent-bg-soft border accent-border px-3.5 py-3.5">
             <div id="stat-2-val" class="font-mono text-base sm:text-xl font-bold accent-text">100% Aff</div>
-            <div id="stat-2-lbl" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Link gian hàng uy tín</div>
+            <div id="stat-2-lbl" class="text-[11px] sm:text-xs text-slate-200 mt-0.5">Link gian hàng uy tín</div>
           </div>
           <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-3.5 hover:border-white/20 transition">
-            <div id="stat-3-val" class="font-mono text-base sm:text-xl font-bold text-sky-400">Free P/P</div>
+            <div id="stat-3-val" class="font-mono text-base sm:text-xl font-bold text-white">Free P/P</div>
             <div id="stat-3-lbl" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tư vấn cấu hình</div>
           </div>
         </div>
@@ -288,7 +288,7 @@
           </div>
         </div>
         <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full accent-bg-soft border accent-border px-3 py-1 text-[11px] font-mono accent-text">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Zalo trực tiếp
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Zalo trực tiếp
         </span>
       </div>
       <div id="sponsors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -396,7 +396,7 @@
           <div class="text-[11px] text-slate-400">Màu chủ đạo</div>
           <div class="flex items-center gap-2 mt-1">
             <span id="kpi-accent-dot" class="w-3.5 h-3.5 rounded-full" style="background: var(--accent);"></span>
-            <span id="kpi-accent-name" class="font-mono text-xs font-semibold text-white">Amber</span>
+            <span id="kpi-accent-name" class="font-mono text-xs font-semibold text-white">Pure White</span>
           </div>
         </div>
       </div>
@@ -467,6 +467,9 @@
         <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
           <h4 class="text-sm font-bold text-white">Chọn tông màu chủ đạo</h4>
           <div class="flex flex-wrap gap-2.5" id="theme-picker">
+            <button type="button" onclick="applyTheme('white')" class="flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:border-white">
+              <span class="w-3.5 h-3.5 rounded-full bg-white"></span> Pure White
+            </button>
             <button type="button" onclick="applyTheme('amber')" class="flex items-center gap-2 rounded-xl border border-white/15 bg-black/40 px-3.5 py-2 text-xs text-white hover:border-amber-400">
               <span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span> Amber Gold
             </button>
@@ -512,7 +515,7 @@
               <i data-lucide="download" class="w-4 h-4 accent-text"></i> Xuất file JSON
             </button>
             <label class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2 text-xs font-semibold text-white cursor-pointer transition">
-              <i data-lucide="upload" class="w-4 h-4 text-sky-400"></i> Nhập file JSON
+              <i data-lucide="upload" class="w-4 h-4 text-white"></i> Nhập file JSON
               <input type="file" accept="application/json" onchange="importData(event)" class="hidden" />
             </label>
             <button onclick="resetAllData()" class="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 px-4 py-2 text-xs font-semibold text-rose-200 transition">
@@ -538,6 +541,7 @@
     const KEY_THEME = 'fpspro_theme_v1';
 
     const THEMES = {
+      white: { name: 'Pure White', accent: '#ffffff', soft: 'rgba(255, 255, 255, 0.14)', glow: 'rgba(255, 255, 255, 0.32)', accent2: '#cbd5e1' },
       amber: { name: 'Amber Gold', accent: '#f59e0b', soft: 'rgba(245, 158, 11, 0.16)', glow: 'rgba(245, 158, 11, 0.35)', accent2: '#38bdf8' },
       cyan: { name: 'Cyber Cyan', accent: '#38bdf8', soft: 'rgba(56, 189, 248, 0.16)', glow: 'rgba(56, 189, 248, 0.35)', accent2: '#818cf8' },
       emerald: { name: 'Emerald Neon', accent: '#10b981', soft: 'rgba(16, 185, 129, 0.16)', glow: 'rgba(16, 185, 129, 0.35)', accent2: '#38bdf8' },
@@ -625,7 +629,7 @@
     let sponsors = loadJson(KEY_SPONSORS, defaultSponsors);
     let products = loadJson(KEY_PRODUCTS, defaultProducts);
     let wishlist = loadJson(KEY_WISHLIST, []);
-    let activeTheme = localStorage.getItem(KEY_THEME) || 'amber';
+    let activeTheme = localStorage.getItem(KEY_THEME) || 'white';
     let activeCategory = 'Tất cả';
     let activePrice = 'all';
     let wishlistOnly = false;
@@ -635,8 +639,8 @@
     function getAdminPin() { return localStorage.getItem(KEY_PIN) || '1204'; }
 
     function applyTheme(key, notify = true) {
-      const t = THEMES[key] || THEMES.amber;
-      activeTheme = THEMES[key] ? key : 'amber';
+      const t = THEMES[key] || THEMES.white;
+      activeTheme = THEMES[key] ? key : 'white';
       localStorage.setItem(KEY_THEME, activeTheme);
       const root = document.documentElement.style;
       root.setProperty('--accent', t.accent);
@@ -700,8 +704,8 @@
       if (!Array.isArray(sponsors) || !sponsors.length) { section.classList.add('hidden'); return; }
       section.classList.remove('hidden');
 
-      const fallbackCover = 'https://placehold.co/800x420/0f172a/f8fafc?text=Partner+Store';
-      const fallbackAvatar = 'https://placehold.co/160x160/0f172a/f59e0b?text=SHOP';
+      const fallbackCover = 'https://placehold.co/800x420/0f172a/ffffff?text=Partner+Store';
+      const fallbackAvatar = 'https://placehold.co/160x160/0f172a/ffffff?text=SHOP';
 
       wrap.innerHTML = sponsors.map(s => {
         const href = escapeAttr(getSponsorHref(s));
@@ -735,7 +739,7 @@
             </div>
             <div class="mx-4 mb-3.5 mt-1 pt-2.5 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs">
               <span class="inline-flex items-center gap-1.5 font-mono text-slate-100 bg-white/[0.05] border border-white/[0.08] rounded-lg px-2.5 py-1">
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span class="w-2 h-2 rounded-full bg-white"></span>
                 Zalo: ${zaloLabel || 'Liên hệ'}
               </span>
               <span class="inline-flex items-center gap-1 font-semibold accent-text">
@@ -880,7 +884,7 @@
       document.getElementById('kpi-products').textContent = products.length;
       document.getElementById('kpi-sponsors').textContent = sponsors.length;
       document.getElementById('kpi-wishlist').textContent = wishlist.length;
-      document.getElementById('kpi-accent-name').textContent = (THEMES[activeTheme] || THEMES.amber).name;
+      document.getElementById('kpi-accent-name').textContent = (THEMES[activeTheme] || THEMES.white).name;
     }
 
     function openAdminModal() {
@@ -1061,7 +1065,7 @@
       profile = structuredClone(defaultProfile);
       sponsors = structuredClone(defaultSponsors);
       products = structuredClone(defaultProducts);
-      applyTheme('amber', false);
+      applyTheme('white', false);
       renderProfile(); renderSponsors(); renderProducts(); renderAdminLists(); updateKpis();
       showToast('Đã khôi phục mặc định');
     }
@@ -1088,7 +1092,7 @@
 
       document.getElementById('admin-sponsor-list').innerHTML = sponsors.map(s => `
         <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 p-3 text-xs">
-          <span class="text-white font-medium truncate">${escapeAttr(s.name)} • <span class="font-mono text-sky-400">${escapeAttr(s.zalo)}</span></span>
+          <span class="text-white font-medium truncate">${escapeAttr(s.name)} • <span class="font-mono text-white">${escapeAttr(s.zalo)}</span></span>
           <div class="flex gap-1.5 shrink-0">
             <button onclick="editSponsor(${s.id})" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white transition">Sửa</button>
             <button onclick="deleteSponsor(${s.id})" class="rounded-lg bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-1 text-rose-200 transition">Xóa</button>
