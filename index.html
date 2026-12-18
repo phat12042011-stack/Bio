@@ -4,20 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FPS Pro — Link-in-Bio Build PC, VGA, CPU & Gaming Gear</title>
-  <meta name="description" content="FPS Pro — Build PC tối ưu P/P, cấu hình Build PC sẵn, VGA, CPU, màn hình và Gaming Gear chính hãng. Săn deal & mã giảm giá mỗi ngày." />
-  <meta property="og:title" content="FPS Pro — Build PC, VGA, CPU & Gaming Gear" />
-  <meta property="og:description" content="Tổng hợp cấu hình Build PC sẵn, linh kiện PC/VGA/CPU, gear đã test thực chiến và mã giảm giá Shopee/TikTok." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FPS Pro — Build PC, VGA, CPU & Gaming Gear" />
-  <meta name="twitter:description" content="Tổng hợp cấu hình Build PC sẵn, linh kiện PC/VGA/CPU và gear tối ưu P/P." />
+  <meta name="description" content="FPS Pro — Build PC tối ưu P/P, cấu hình Build PC sẵn, VGA, CPU, màn hình và Gaming Gear chính hãng." />
 
-  <!-- Fonts: Space Grotesk & Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN & Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -28,171 +19,106 @@
         extend: {
           fontFamily: {
             sans: ['Be Vietnam Pro', 'sans-serif'],
-            display: ['Space Grotesk', 'Be Vietnam Pro', 'sans-serif'],
+            display: ['Syne', 'Be Vietnam Pro', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
+          },
+        },
+      },
     };
   </script>
 
   <style>
     :root {
-      --bg-base: #0d1015;
-      --bg-elevated: #13171f;
-      --surface-card: rgba(20, 24, 33, 0.88);
-      --hairline: rgba(255, 255, 255, 0.08);
-      --hairline-hover: rgba(255, 255, 255, 0.16);
-      --text-primary: #eef0f4;
-      --text-muted: #9aa3b2;
-      --accent-soft: #e4e7ec;
-      --accent-ink: #0e1117;
+      --bg-base: #0b0d12;
+      --surface-card: #121620;
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --accent: #e5b567;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      background:
-        radial-gradient(900px 520px at 50% -10%, rgba(148, 163, 184, 0.07), transparent 65%),
-        linear-gradient(180deg, #0f131a 0%, #0d1015 55%, #0a0d12 100%);
-      color: var(--text-primary);
+      margin: 0;
+      background-color: var(--bg-base);
+      color: #eef0f4;
       font-family: 'Be Vietnam Pro', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Nền video dịu mắt, không ám màu sặc sỡ */
     #bg-video-wrap {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: transparent;
+      background:
+        radial-gradient(880px 500px at 15% -5%, rgba(148, 163, 184, 0.12), transparent 62%),
+        radial-gradient(720px 460px at 88% 12%, rgba(229, 181, 103, 0.08), transparent 60%),
+        linear-gradient(180deg, #0e1118 0%, #090b0f 100%);
     }
     #bg-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.24;
-      filter: saturate(0.25) contrast(0.95) brightness(0.65);
-      transition: opacity 0.4s ease;
+      opacity: 0.35;
+      filter: saturate(0.65) contrast(1.04) brightness(0.78);
     }
     #bg-video-overlay {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(13, 16, 21, 0.72) 0%, rgba(13, 16, 21, 0.86) 65%, rgba(10, 13, 18, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(11, 13, 18, 0.62) 0%, rgba(11, 13, 18, 0.88) 100%);
     }
 
-    /* Ẩn các lớp lưới/blob/hạt gây rối mắt */
-    .bg-grid,
-    .aurora-blob,
-    .studio-grain,
-    #particle-canvas {
-      display: none !important;
-    }
-
-    #scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0%;
-      background: rgba(228, 231, 236, 0.55);
-      z-index: 60;
-      transition: width 0.1s linear;
-    }
-
-    .bento-card {
-      position: relative;
-      background: var(--surface-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    .studio-card {
+      background: rgba(18, 22, 32, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--hairline);
-      border-radius: 18px;
-      box-shadow: 0 14px 36px -24px rgba(0, 0, 0, 0.75);
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 22px 54px -26px rgba(0, 0, 0, 0.78);
     }
 
-    .rgb-ring {
-      position: relative;
+    .avatar-ring {
       border-radius: 9999px;
       padding: 2px;
-      background: rgba(255, 255, 255, 0.16);
+      background: linear-gradient(145deg, rgba(229, 181, 103, 0.85), rgba(255, 255, 255, 0.25));
     }
-    .rgb-ring > .rgb-inner {
+
+    .sponsor-card {
+      background: linear-gradient(180deg, rgba(20, 24, 35, 0.92) 0%, rgba(13, 16, 23, 0.96) 100%);
+      border: 1px solid rgba(229, 181, 103, 0.22);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .sponsor-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 181, 103, 0.6);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .sponsor-avatar-ring {
       border-radius: 9999px;
-      background: var(--bg-elevated);
       padding: 2px;
+      background: linear-gradient(145deg, rgba(229, 181, 103, 0.95), rgba(255, 255, 255, 0.3));
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.8);
     }
 
     .product-card {
-      position: relative;
-      background: var(--surface-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(18, 22, 32, 0.88) 0%, rgba(12, 15, 22, 0.94) 100%);
       border: 1px solid var(--hairline);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-
-    @media (hover: hover) and (pointer: fine) {
-      .product-card:hover {
-        border-color: var(--hairline-hover);
-        transform: translateY(-2px);
-      }
-    }
-
-    /* Nút hành động chính trung tính, sạch sẽ, không chớp sáng */
-    .shimmer-btn {
-      background: var(--accent-soft);
-      color: var(--accent-ink) !important;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: background-color 0.18s ease, transform 0.15s ease;
-    }
-    .shimmer-btn:hover {
-      background: #ffffff;
-    }
-    .shimmer-btn:active {
-      transform: scale(0.98);
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .modal-backdrop {
-      background: rgba(8, 10, 14, 0.78);
-      backdrop-filter: blur(8px);
-    }
-
-    @media (max-width: 639px) {
-      .modal-sheet {
-        align-items: flex-end !important;
-        padding: 0 !important;
-      }
-      .modal-sheet > .modal-panel {
-        width: 100% !important;
-        max-width: 100% !important;
-        border-bottom-left-radius: 0 !important;
-        border-bottom-right-radius: 0 !important;
-        max-height: 90vh;
-        overflow-y: auto;
-      }
-    }
-
-    .confetti-piece {
-      position: fixed;
-      width: 6px; height: 6px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 120;
-      animation: confettiFall 0.75s ease-out forwards;
-    }
-    @keyframes confettiFall {
-      0% { transform: translate(0, 0) scale(1); opacity: 0.9; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--hairline-strong);
     }
 
     .social-pill {
@@ -200,112 +126,28 @@
       align-items: center;
       gap: 7px;
       padding: 7px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--hairline);
-      color: #d6dbe3;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
       font-size: 12.5px;
       font-weight: 500;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .social-pill:hover {
       background: rgba(255, 255, 255, 0.09);
-      border-color: var(--hairline-hover);
+      border-color: rgba(229, 181, 103, 0.55);
       color: #ffffff;
     }
 
-    .tabular-price { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-  </style>
-</head>
-<body class="selection:bg-slate-400/25 selection:text-white">
-      border-radius: 22px;
-      overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .product-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(139, 92, 246, 0.2),
-        rgba(34, 211, 238, 0.08) 40%,
-        transparent 72%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .product-card:hover {
-        border-color: rgba(167, 139, 250, 0.65);
-        box-shadow: 0 22px 48px -14px rgba(109, 40, 217, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.2);
-      }
-      .product-card:hover::after { opacity: 1; }
-    }
-
-    .shimmer-btn {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #06b6d4 100%);
-      transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    }
-    .shimmer-btn::before {
-      content: "";
-      position: absolute;
-      top: 0; left: -120%;
-      width: 70%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.55s ease;
-    }
-    .shimmer-btn:hover::before { left: 160%; }
-    .shimmer-btn:hover { filter: brightness(1.08); box-shadow: 0 10px 24px -6px rgba(34, 211, 238, 0.5); }
-    .shimmer-btn:active { transform: scale(0.97); }
-
+    .tabular-price { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .modal-backdrop {
-      background: rgba(2, 3, 8, 0.78);
-      backdrop-filter: blur(10px);
-    }
-
-    @media (max-width: 639px) {
-      .modal-sheet {
-        align-items: flex-end !important;
-        padding: 0 !important;
-      }
-      .modal-sheet > .modal-panel {
-        width: 100% !important;
-        max-width: 100% !important;
-        border-bottom-left-radius: 0 !important;
-        border-bottom-right-radius: 0 !important;
-        max-height: 90vh;
-        overflow-y: auto;
-      }
-    }
-
-    .confetti-piece {
-      position: fixed;
-      width: 8px; height: 8px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 120;
-      animation: confettiFall 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes confettiFall {
-      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.2); opacity: 0; }
-    }
+    .modal-backdrop { background: rgba(4, 6, 10, 0.78); backdrop-filter: blur(8px); }
   </style>
 </head>
-<body class="selection:bg-violet-500/30 selection:text-cyan-200">
-  <!-- Fullscreen Video Background Layer -->
+<body>
   <div id="bg-video-wrap">
     <video id="bg-video" autoplay loop muted playsinline preload="auto">
       <source id="bg-video-source" src="" type="video/mp4" />
@@ -313,343 +155,255 @@
   </div>
   <div id="bg-video-overlay"></div>
 
-  <!-- Top Progress & Ambient Layers -->
-  <div id="scroll-progress"></div>
-  <div class="aurora-blob aurora-1"></div>
-  <div class="aurora-blob aurora-2"></div>
-  <div class="aurora-blob aurora-3"></div>
-  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
-  <canvas id="particle-canvas"></canvas>
-
-  <main class="relative z-10 mx-auto w-full max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-16">
-    <!-- PROFILE BENTO CARD -->
-    <section class="bento-card overflow-hidden mb-5 sm:mb-7">
-      <!-- Banner (z-0) -->
-      <div class="relative z-0 h-28 sm:h-40 w-full bg-gradient-to-r from-violet-950/85 via-[#151332]/85 to-cyan-950/75 overflow-hidden">
-        <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(circle at 18% 55%, rgba(139,92,246,0.65), transparent 50%), radial-gradient(circle at 82% 28%, rgba(34,211,238,0.5), transparent 50%);"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0d16]/75 via-transparent to-transparent"></div>
-        <div class="absolute top-3 right-3 sm:top-4 sm:right-4 flex items-center gap-2 z-10">
-          <button id="btn-wishlist" onclick="toggleWishlistFilter()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition min-h-[38px]">
+  <main class="relative z-10 mx-auto w-full max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-16">
+    <!-- PROFILE HEADER -->
+    <section class="studio-card overflow-hidden mb-6">
+      <div class="relative h-28 sm:h-36 w-full bg-gradient-to-r from-[#171c28] via-[#1d2333] to-[#141822]">
+        <div class="hidden sm:flex items-center gap-2 absolute top-4 left-5 font-mono text-[11px] tracking-[0.18em] uppercase text-[#e5b567] bg-black/50 border border-[#e5b567]/30 rounded-full px-3 py-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e5b567]"></span>
+          <span>STUDIO ARCHIVE // 2026</span>
+        </div>
+        <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
+          <button id="btn-wishlist" onclick="toggleWishlistFilter()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
             <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400"></i>
             <span>Đã lưu</span>
-            <span id="wishlist-count" class="rounded-full bg-rose-500/25 text-rose-200 px-1.5 py-0.2 text-[11px]">0</span>
+            <span id="wishlist-count" class="rounded-full bg-white/10 px-1.5 text-[11px]">0</span>
           </button>
-          <button onclick="shareBio()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition min-h-[38px]">
-            <i data-lucide="share-2" class="w-3.5 h-3.5 text-cyan-300"></i>
-            <span class="hidden sm:inline">Chia sẻ</span>
-          </button>
-        </div>
-    <!-- PROFILE HEADER -->
-    <section class="bento-card overflow-hidden mb-5 sm:mb-7">
-      <div class="relative z-0 h-24 sm:h-32 w-full bg-[#151a24] border-b border-white/[0.06] overflow-hidden">
-        <div class="absolute top-3 right-3 sm:top-4 sm:right-4 flex items-center gap-2 z-10">
-          <button id="btn-wishlist" onclick="toggleWishlistFilter()" class="flex items-center gap-1.5 rounded-full bg-[#0d1015]/80 hover:bg-[#0d1015] border border-white/10 px-3 py-1.5 text-xs font-medium text-zinc-200 transition min-h-[36px]">
-            <i data-lucide="heart" class="w-3.5 h-3.5 text-zinc-300"></i>
-            <span>Đã lưu</span>
-            <span id="wishlist-count" class="rounded-full bg-white/10 text-zinc-200 px-1.5 py-0.2 text-[11px] font-mono">0</span>
-          </button>
-          <button onclick="shareBio()" class="flex items-center gap-1.5 rounded-full bg-[#0d1015]/80 hover:bg-[#0d1015] border border-white/10 px-3 py-1.5 text-xs font-medium text-zinc-200 transition min-h-[36px]">
-            <i data-lucide="share-2" class="w-3.5 h-3.5 text-zinc-300"></i>
+          <button onclick="shareBio()" class="flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5 text-[#e5b567]"></i>
             <span class="hidden sm:inline">Chia sẻ</span>
           </button>
         </div>
       </div>
 
-      <div class="relative z-10 px-4 sm:px-7 pt-0 pb-5 sm:pb-6">
+      <div class="px-4 sm:px-7 pb-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5 min-w-0">
-            <div class="rgb-ring w-24 h-24 sm:w-28 sm:h-28 shrink-0 -mt-12 sm:-mt-14">
-              <div class="rgb-inner w-full h-full">
-                <img id="profile-avatar" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" alt="FPS Pro Avatar" class="w-full h-full object-cover rounded-full" />
-              </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4 min-w-0">
+            <div class="avatar-ring w-24 h-24 sm:w-28 sm:h-28 shrink-0 -mt-12 sm:-mt-14 bg-[#0e1118]">
+              <img id="profile-avatar" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" alt="FPS Pro Avatar" class="w-full h-full object-cover rounded-full" />
             </div>
-            <div class="space-y-1.5 pt-1 sm:pt-3 min-w-0">
+            <div class="space-y-2 pt-1 sm:pt-3 min-w-0">
               <div class="flex items-center gap-2.5 flex-wrap">
-                <h1 id="profile-name" onclick="handleBrandTap()" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white cursor-pointer select-none leading-tight">FPS Pro</h1>
-                <span class="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300 whitespace-nowrap">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5 text-zinc-300"></i> Verified Creator
+                <h1 id="profile-name" onclick="handleBrandTap()" class="font-display text-2xl sm:text-3xl font-bold text-white cursor-pointer select-none">FPS Pro</h1>
+                <span class="inline-flex items-center gap-1 rounded-full bg-[#e5b567]/15 border border-[#e5b567]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#e5b567]">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Creator
                 </span>
               </div>
-              <p id="profile-bio" class="text-sm sm:text-[15px] text-zinc-400 max-w-2xl leading-relaxed">
+              <p id="profile-bio" class="text-sm text-zinc-300 max-w-2xl">
                 Build PC tối ưu P/P • Cấu hình Build PC sẵn • VGA, CPU & Gaming Gear test thực chiến.
               </p>
-              <div id="social-links" class="flex items-center gap-2 flex-wrap pt-1">
-                <a id="link-discord" data-brand="discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <svg class="w-4 h-4 text-zinc-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                  <span>Discord</span>
-                </a>
-                <a id="link-facebook" data-brand="facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <svg class="w-4 h-4 text-zinc-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.563 9.875v-6.988H7.898V12h2.539V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.887h-2.33v6.988A10.003 10.003 0 0 0 22 12z"/></svg>
-                  <span>Facebook</span>
-                </a>
-                <a id="link-zalo" data-brand="zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <svg class="w-4 h-4 text-zinc-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.915 1.454 5.515 3.726 7.212-.163 1.326-.562 2.426-.618 2.572a.45.45 0 0 0 .645.545c1.547-.782 2.87-1.61 3.728-2.203.816.212 1.662.326 2.521.326 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm-1.1 11.45H7.25a.55.55 0 0 1-.48-.82l2.78-4.88H7.5a.55.55 0 1 1 0-1.1h3.35a.55.55 0 0 1 .48.82l-2.78 4.88h2.37a.55.55 0 1 1 0 1.1zm3.4 0h-1.1V8.65a.55.55 0 1 1 1.1 0v4.8zm2.65.05a1.85 1.85 0 1 1 0-3.7 1.85 1.85 0 0 1 0 3.7z"/></svg>
-                  <span>Zalo</span>
-                </a>
+              <div class="flex items-center gap-2 flex-wrap pt-0.5">
+                <a id="link-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-pill">Discord</a>
+                <a id="link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+                <a id="link-zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="social-pill">Zalo</a>
               </div>
             </div>
-          </div>
-
-          <div class="flex items-center gap-2.5 shrink-0 sm:pt-3">
-            <button onclick="openSubscribeModal()" class="shimmer-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold min-h-[44px]">
-              <i data-lucide="bell-ring" class="w-4 h-4"></i>
-              <span>Nhận Deal Mới</span>
-            </button>
           </div>
         </div>
 
         <div class="mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
-          <div class="rounded-xl bg-[#0f131a]/80 border border-white/[0.06] px-3 sm:px-4 py-2.5 sm:py-3">
-            <div id="stat-1-val" class="font-display text-base sm:text-xl font-bold text-white">50+ Gear</div>
-            <div id="stat-1-lbl" class="text-[11px] sm:text-xs text-zinc-400">Đã test thực tế</div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-3">
+            <div id="stat-1-val" class="font-mono text-base sm:text-xl font-bold text-white">50+ Gear</div>
+            <div id="stat-1-lbl" class="text-xs text-zinc-400">Đã test thực tế</div>
           </div>
-          <div class="rounded-xl bg-[#0f131a]/80 border border-white/[0.06] px-3 sm:px-4 py-2.5 sm:py-3">
-            <div id="stat-2-val" class="font-display text-base sm:text-xl font-bold text-zinc-100">100% Aff</div>
-            <div id="stat-2-lbl" class="text-[11px] sm:text-xs text-zinc-400">Link gian hàng uy tín</div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-3">
+            <div id="stat-2-val" class="font-mono text-base sm:text-xl font-bold text-[#e5b567]">100% Aff</div>
+            <div id="stat-2-lbl" class="text-xs text-zinc-400">Link gian hàng uy tín</div>
           </div>
-          <div class="rounded-xl bg-[#0f131a]/80 border border-white/[0.06] px-3 sm:px-4 py-2.5 sm:py-3">
-            <div id="stat-3-val" class="font-display text-base sm:text-xl font-bold text-zinc-100">Free P/P</div>
-            <div id="stat-3-lbl" class="text-[11px] sm:text-xs text-zinc-400">Tư vấn cấu hình</div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-3">
+            <div id="stat-3-val" class="font-mono text-base sm:text-xl font-bold text-white">Free P/P</div>
+            <div id="stat-3-lbl" class="text-xs text-zinc-400">Tư vấn cấu hình</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FILTER & SEARCH -->
-    <section class="mb-5 sm:mb-6 space-y-3">
-      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-        <!-- Mobile scroll ngang, PC xuống dòng gọn gàng không bao giờ cắt chữ -->
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto lg:overflow-visible lg:flex-wrap no-scrollbar pb-1 lg:pb-0 min-w-0"></div>
+    <!-- HỢP TÁC • SHOP BÁN & TÀI TRỢ -->
+    <section id="sponsors-section" class="mb-7">
+      <div class="flex items-end justify-between gap-3 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="h-5 w-1 rounded-full bg-[#e5b567]"></span>
+          <div>
+            <p class="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[#e5b567]">VERIFIED PARTNERS</p>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-white">Hợp tác • Shop bán &amp; Tài trợ</h2>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#e5b567]/10 border border-[#e5b567]/25 px-3 py-1 text-[11px] font-mono text-[#e5b567]">
+          Zalo trực tiếp
+        </span>
+      </div>
+      <div id="sponsors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
 
-        <div class="relative w-full lg:w-64 xl:w-72 shrink-0">
-          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Tìm PC, VGA, CPU, gear..." class="w-full rounded-xl bg-black/45 backdrop-blur-md border border-white/12 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-400/70 min-h-[44px]" />
+    <!-- FILTER & SEARCH -->
+    <section class="mb-5 space-y-3">
+      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1"></div>
+        <div class="relative w-full lg:w-72 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Tìm PC, VGA, CPU, gear..." class="w-full rounded-xl bg-black/45 border border-white/12 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e5b567]" />
         </div>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <span class="text-xs text-zinc-400 shrink-0 mr-1">Tầm giá:</span>
-        <button data-price="all" onclick="setPriceFilter('all')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">Tất cả</button>
-        <button data-price="under-500" onclick="setPriceFilter('under-500')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">Dưới 500K</button>
-        <button data-price="500-2m" onclick="setPriceFilter('500-2m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">500K - 2TR</button>
-        <button data-price="2m-10m" onclick="setPriceFilter('2m-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">2TR - 10TR</button>
-        <button data-price="over-10m" onclick="setPriceFilter('over-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap">Trên 10TR</button>
+        <button data-price="all" onclick="setPriceFilter('all')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border shrink-0">Tất cả</button>
+        <button data-price="under-500" onclick="setPriceFilter('under-500')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border shrink-0">Dưới 500K</button>
+        <button data-price="500-2m" onclick="setPriceFilter('500-2m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border shrink-0">500K - 2TR</button>
+        <button data-price="2m-10m" onclick="setPriceFilter('2m-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border shrink-0">2TR - 10TR</button>
+        <button data-price="over-10m" onclick="setPriceFilter('over-10m')" class="price-btn rounded-lg px-3 py-1.5 text-xs font-medium border shrink-0">Trên 10TR</button>
       </div>
     </section>
 
-    <!-- PRODUCT GRID -->
+    <!-- PRODUCTS -->
     <section id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
 
-    <div id="empty-state" class="hidden bento-card p-10 text-center mt-4">
-      <i data-lucide="package-search" class="w-10 h-10 text-zinc-500 mx-auto mb-3"></i>
+    <div id="empty-state" class="hidden studio-card p-10 text-center mt-4">
       <p class="text-base font-semibold text-white">Không tìm thấy sản phẩm phù hợp</p>
-      <p class="text-sm text-zinc-400 mt-1">Thử đổi danh mục, mức giá hoặc từ khóa tìm kiếm.</p>
-      <button onclick="resetFilters()" class="mt-4 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2 text-sm font-medium text-white transition min-h-[44px]">Đặt lại bộ lọc</button>
+      <button onclick="resetFilters()" class="mt-4 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2 text-sm font-medium text-white">Đặt lại bộ lọc</button>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-      <p>© <span id="year"></span> FPS Pro — Link-in-Bio Affiliate Build PC & Gaming Gear.</p>
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-2">
-          <a id="footer-link-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#5865F2] hover:bg-[#5865F2]/20 hover:border-[#5865F2]/75 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          </a>
-          <a id="footer-link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#1877F2] hover:bg-[#1877F2]/20 hover:border-[#1877F2]/75 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          </a>
-          <a id="footer-link-zalo" href="https://zalo.me" target="_blank" rel="noopener noreferrer" aria-label="Zalo" class="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center hover:bg-[#0068FF]/20 hover:border-[#0068FF]/75 transition">
-            <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#0068FF"/><text x="16" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.3">Zalo</text></svg>
-          </a>
-        </div>
-        <div id="admin-trigger-wrap" class="hidden">
-          <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/30 px-3 py-1.5 text-violet-200 font-medium transition min-h-[36px]">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            <span>Quản lý</span>
-          </button>
-        </div>
+    <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <p>© <span id="year"></span> FPS Pro — Link-in-Bio Affiliate Build PC &amp; Gaming Gear.</p>
+      <div id="admin-trigger-wrap" class="hidden">
+        <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 rounded-lg bg-[#e5b567]/15 border border-[#e5b567]/35 px-3 py-1.5 text-[#e5b567] font-medium">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Quản lý</span>
+        </button>
       </div>
     </footer>
   </main>
 
   <!-- Quick View Modal -->
-  <div id="quickview-modal" class="fixed inset-0 z-50 hidden modal-sheet items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this)closeQuickView()">
-    <div class="modal-panel bento-card w-full max-w-xl p-5 sm:p-6 relative">
-      <button onclick="closeQuickView()" class="absolute top-4 right-4 rounded-full bg-white/10 hover:bg-white/20 p-2 text-zinc-300 transition">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this)closeQuickView()">
+    <div class="studio-card w-full max-w-xl p-5 sm:p-6 relative">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-zinc-300"><i data-lucide="x" class="w-4 h-4"></i></button>
       <div id="quickview-content"></div>
     </div>
   </div>
 
-  <!-- Subscribe Modal -->
-  <div id="subscribe-modal" class="fixed inset-0 z-50 hidden modal-sheet items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this)closeSubscribeModal()">
-    <div class="modal-panel bento-card w-full max-w-md p-6 relative">
-      <button onclick="closeSubscribeModal()" class="absolute top-4 right-4 rounded-full bg-white/10 hover:bg-white/20 p-2 text-zinc-300 transition">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-      <h3 class="font-display text-xl font-bold text-white">Nhận Deal PC & Gear Mới</h3>
-      <p class="text-sm text-zinc-400 mt-1">Để lại email hoặc Zalo để không bỏ lỡ mã giảm giá Shopee/TikTok.</p>
-      <form onsubmit="submitSubscribe(event)" class="mt-4 space-y-3">
-        <input type="text" required placeholder="Email hoặc số Zalo của bạn..." class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400 min-h-[44px]" />
-        <button type="submit" class="shimmer-btn w-full rounded-xl py-2.5 text-sm font-semibold text-white min-h-[44px]">Đăng ký ngay</button>
-      </form>
-    </div>
-  </div>
-
   <!-- PIN Modal -->
-  <div id="pin-modal" class="fixed inset-0 z-50 hidden modal-sheet items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this)closePinModal()">
-    <div class="modal-panel bento-card w-full max-w-sm p-6 relative">
-      <button onclick="closePinModal()" class="absolute top-4 right-4 rounded-full bg-white/10 hover:bg-white/20 p-2 text-zinc-300 transition">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-      <div class="flex items-center gap-2 text-violet-300 mb-1">
-        <i data-lucide="lock" class="w-4 h-4"></i>
-        <span class="text-xs font-semibold uppercase tracking-wider">Khu vực riêng</span>
-      </div>
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this)closePinModal()">
+    <div class="studio-card w-full max-w-sm p-6 relative">
+      <button onclick="closePinModal()" class="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-zinc-300"><i data-lucide="x" class="w-4 h-4"></i></button>
       <h3 class="font-display text-xl font-bold text-white">Nhập mã PIN quản trị</h3>
-      <p class="text-xs text-zinc-400 mt-1">Phiên đăng nhập tự khóa lại khi đóng tab.</p>
       <form onsubmit="verifyPin(event)" class="mt-4 space-y-3">
-        <input id="pin-input" type="password" inputmode="numeric" maxlength="12" required placeholder="••••" class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-4 py-3 text-center text-lg tracking-[0.4em] text-white focus:outline-none focus:border-violet-400" />
+        <input id="pin-input" type="password" inputmode="numeric" required placeholder="••••" class="w-full rounded-xl bg-black/45 border border-white/15 px-4 py-3 text-center text-lg tracking-[0.4em] text-white" />
         <p id="pin-error" class="hidden text-xs text-rose-400">Mã PIN không chính xác.</p>
-        <button type="submit" class="shimmer-btn w-full rounded-xl py-2.5 text-sm font-semibold text-white min-h-[44px]">Mở bảng quản lý</button>
+        <button type="submit" class="w-full rounded-xl bg-[#e5b567] text-[#0b0d12] font-semibold py-2.5 text-sm">Mở bảng quản lý</button>
       </form>
     </div>
   </div>
 
   <!-- Admin Modal -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden modal-sheet items-center justify-center p-3 sm:p-5 modal-backdrop" onclick="if(event.target===this)closeAdminModal()">
-    <div class="modal-panel bento-card w-full max-w-4xl p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-        <div>
-          <h3 class="font-display text-xl font-bold text-white">Admin Panel — FPS Pro</h3>
-          <p class="text-xs text-zinc-400">Thêm, sửa, nhân bản sản phẩm, đổi video nền, link MXH & xuất JSON lưu vĩnh viễn.</p>
-        </div>
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 modal-backdrop" onclick="if(event.target===this)closeAdminModal()">
+    <div class="studio-card w-full max-w-4xl p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <h3 class="font-display text-xl font-bold text-white">Admin Panel — FPS Pro</h3>
         <div class="flex items-center gap-2">
-          <button onclick="lockAdminSession()" class="rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 px-3 py-1.5 text-xs font-medium text-rose-200 transition">Khóa ngay</button>
-          <button onclick="closeAdminModal()" class="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-zinc-300 transition"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button onclick="lockAdminSession()" class="rounded-lg bg-rose-500/20 border border-rose-400/30 px-3 py-1.5 text-xs text-rose-200">Khóa</button>
+          <button onclick="closeAdminModal()" class="rounded-lg bg-white/10 p-2 text-zinc-300"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
 
       <div class="flex gap-2 mt-4 mb-5 border-b border-white/10 pb-3 overflow-x-auto no-scrollbar">
-        <button data-tab="products" onclick="switchAdminTab('products')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold transition shrink-0">Sản phẩm</button>
-        <button data-tab="profile" onclick="switchAdminTab('profile')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold transition shrink-0">Kênh, Bio & Video Nền</button>
-        <button data-tab="backup" onclick="switchAdminTab('backup')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold transition shrink-0">Sao lưu JSON</button>
+        <button data-tab="products" onclick="switchAdminTab('products')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold shrink-0">Sản phẩm</button>
+        <button data-tab="sponsors" onclick="switchAdminTab('sponsors')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold shrink-0">Shop / Tài trợ</button>
+        <button data-tab="profile" onclick="switchAdminTab('profile')" class="admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold shrink-0">Kênh &amp; Video</button>
       </div>
 
-      <!-- Tab 1: Sản phẩm -->
-      <div id="admin-tab-products" class="space-y-5">
-        <form id="product-form" onsubmit="saveProductForm(event)" class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 id="form-title" class="text-sm font-bold text-cyan-300">Thêm sản phẩm / cấu hình mới</h4>
-            <button type="button" onclick="resetProductForm()" class="text-xs text-zinc-400 hover:text-white">Làm mới form</button>
-          </div>
+      <div id="admin-tab-products" class="space-y-4">
+        <form id="product-form" onsubmit="saveProductForm(event)" class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input type="hidden" id="prod-id" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="prod-name" required placeholder="Tên sản phẩm / cấu hình..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-            <select id="prod-category" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white">
-              <option value="Build PC">Build PC</option>
-              <option value="PC">PC</option>
-              <option value="VGA">VGA</option>
-              <option value="CPU">CPU</option>
-              <option value="Màn hình">Màn hình</option>
-              <option value="Chuột & Phím">Chuột & Phím</option>
-              <option value="Tai nghe">Tai nghe</option>
-              <option value="Combo Sinh Viên">Combo Sinh Viên</option>
-            </select>
-            <input id="prod-price" required placeholder="Giá bán (VD: 12.490.000đ)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-            <input id="prod-old-price" placeholder="Giá gốc (VD: 14.990.000đ)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-            <input id="prod-badge" placeholder="Nhãn (VD: Best P/P, Hot Deal)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-            <input id="prod-coupon" placeholder="Mã giảm giá (VD: FPSPRO50K)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-            <input id="prod-specs" placeholder="Thông số cách nhau dấu phẩy (VD: RTX 4060, 16GB RAM, NVMe 1TB)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
-            <input id="prod-image" placeholder="Link ảnh sản phẩm (URL)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
-            <input id="prod-link" required placeholder="Link Affiliate Shopee / TikTok..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
-            <textarea id="prod-desc" rows="2" placeholder="Đánh giá thực tế / chi tiết cấu hình..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2"></textarea>
-          </div>
-          <button type="submit" class="shimmer-btn rounded-xl px-5 py-2.5 text-sm font-semibold text-white min-h-[44px]">Lưu sản phẩm</button>
+          <input id="prod-name" required placeholder="Tên sản phẩm..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <select id="prod-category" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white">
+            <option value="Build PC">Build PC</option>
+            <option value="PC">PC</option>
+            <option value="VGA">VGA</option>
+            <option value="CPU">CPU</option>
+            <option value="Màn hình">Màn hình</option>
+            <option value="Chuột & Phím">Chuột & Phím</option>
+            <option value="Combo Sinh Viên">Combo Sinh Viên</option>
+          </select>
+          <input id="prod-price" required placeholder="Giá bán (VD: 16.890.000đ)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="prod-old-price" placeholder="Giá gốc" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="prod-specs" placeholder="Thông số (cách nhau dấu phẩy)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
+          <input id="prod-image" placeholder="Link ảnh sản phẩm" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
+          <input id="prod-link" required placeholder="Link Affiliate" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
+          <button type="submit" class="sm:col-span-2 rounded-xl bg-[#e5b567] text-[#0b0d12] font-semibold py-2.5 text-sm">Lưu sản phẩm</button>
         </form>
-
-        <div id="admin-product-list" class="space-y-2.5"></div>
+        <div id="admin-product-list" class="space-y-2"></div>
       </div>
 
-      <!-- Tab 2: Kênh, Bio & Video Nền -->
+      <div id="admin-tab-sponsors" class="hidden space-y-4">
+        <form id="sponsor-form" onsubmit="saveSponsorForm(event)" class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="hidden" id="sponsor-id" />
+          <input id="sponsor-name" required placeholder="Tên shop / nhà tài trợ..." class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="sponsor-role" placeholder="Vai trò (VD: Shop bán, Tài trợ)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="sponsor-zalo" required placeholder="Số Zalo (VD: 0901234567)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="sponsor-url" placeholder="Link tùy chọn (để trống tự mở zalo.me)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="sponsor-image" placeholder="Link ảnh nhà / showroom (URL)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
+          <input id="sponsor-avatar" placeholder="Link avatar tròn của shop (URL)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
+          <input id="sponsor-note" placeholder="Ghi chú ngắn" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2" />
+          <button type="submit" class="sm:col-span-2 rounded-xl bg-[#e5b567] text-[#0b0d12] font-semibold py-2.5 text-sm">Lưu Shop / Tài trợ</button>
+        </form>
+        <div id="admin-sponsor-list" class="space-y-2"></div>
+      </div>
+
       <div id="admin-tab-profile" class="hidden space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="cfg-name" placeholder="Tên kênh" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <input id="cfg-avatar" placeholder="Link Avatar" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <div class="sm:col-span-2 space-y-1">
-            <label class="text-xs text-cyan-300 font-medium">Link Video Background (.mp4 trực tiếp hoặc đường dẫn file, VD: bg.mp4)</label>
-            <input id="cfg-video" placeholder="VD: bg.mp4 hoặc https://.../background.mp4" class="w-full rounded-xl bg-black/40 border border-cyan-400/35 px-3 py-2 text-sm text-white" />
-          </div>
-          <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="space-y-1">
-              <label class="text-[11px] text-[#818cf8] font-medium">Discord URL</label>
-              <input id="cfg-discord" placeholder="https://discord.gg/..." class="w-full rounded-xl bg-black/40 border border-[#5865F2]/40 px-3 py-2 text-xs text-white" />
-            </div>
-            <div class="space-y-1">
-              <label class="text-[11px] text-[#60a5fa] font-medium">Facebook URL</label>
-              <input id="cfg-facebook" placeholder="https://facebook.com/..." class="w-full rounded-xl bg-black/40 border border-[#1877F2]/40 px-3 py-2 text-xs text-white" />
-            </div>
-            <div class="space-y-1">
-              <label class="text-[11px] text-[#38bdf8] font-medium">Zalo URL</label>
-              <input id="cfg-zalo" placeholder="https://zalo.me/..." class="w-full rounded-xl bg-black/40 border border-[#0068FF]/40 px-3 py-2 text-xs text-white" />
-            </div>
-          </div>
-          <textarea id="cfg-bio" rows="2" placeholder="Bio mô tả" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2"></textarea>
-          <input id="cfg-s1v" placeholder="Stat 1 Value" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <input id="cfg-s1l" placeholder="Stat 1 Label" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <input id="cfg-s2v" placeholder="Stat 2 Value" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <input id="cfg-s2l" placeholder="Stat 2 Label" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <input id="cfg-s3v" placeholder="Stat 3 Value" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
-          <input id="cfg-s3l" placeholder="Stat 3 Label" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <input id="cfg-video" placeholder="Link video nền (.mp4)" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white" />
+          <textarea id="cfg-bio" rows="2" placeholder="Bio" class="rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-sm text-white sm:col-span-2"></textarea>
         </div>
-        <button onclick="saveProfileForm()" class="shimmer-btn rounded-xl px-5 py-2.5 text-sm font-semibold text-white min-h-[44px]">Cập nhật kênh, MXH & Video</button>
-      </div>
-
-      <!-- Tab 3: Sao lưu JSON -->
-      <div id="admin-tab-backup" class="hidden space-y-3">
-        <p class="text-xs text-zinc-400">Copy JSON để dán đè vào <code class="text-cyan-300">defaultProducts</code> trong file <code class="text-cyan-300">index.html</code> giúp mọi người đều thấy dữ liệu mới.</p>
-        <textarea id="json-backup-area" rows="10" class="w-full rounded-xl bg-black/50 border border-white/15 p-3 text-xs font-mono text-emerald-300"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="copyJsonBackup()" class="rounded-xl bg-violet-600 hover:bg-violet-500 px-4 py-2 text-xs font-semibold text-white min-h-[40px]">Copy JSON</button>
-          <button onclick="importJsonBackup()" class="rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2 text-xs font-semibold text-white min-h-[40px]">Import từ ô trên</button>
-          <button onclick="restoreDefaults()" class="rounded-xl bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-zinc-200 min-h-[40px]">Khôi phục mặc định</button>
-        </div>
+        <button onclick="saveProfileForm()" class="rounded-xl bg-[#e5b567] text-[#0b0d12] font-semibold px-5 py-2.5 text-sm">Cập nhật kênh</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
-    <div class="rounded-full bg-zinc-900/95 border border-cyan-400/40 px-4 py-2 text-xs sm:text-sm font-medium text-white shadow-xl flex items-center gap-2">
-      <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-300"></i>
-      <span id="toast-text">Đã sao chép!</span>
-    </div>
+    <div class="rounded-full bg-zinc-900 border border-[#e5b567]/40 px-4 py-2 text-xs sm:text-sm text-white" id="toast-text">Đã sao chép!</div>
   </div>
 
   <script>
     const ADMIN_PIN = '1204';
-    const STORAGE_KEY_PRODUCTS = 'fpspro_products_v5';
-    const STORAGE_KEY_PROFILE = 'fpspro_profile_v7';
-    const STORAGE_KEY_WISHLIST = 'fpspro_wishlist_v5';
-    const SESSION_KEY_AUTH = 'fpspro_admin_auth_v5';
+    const KEY_PRODUCTS = 'fpspro_products_clean_v1';
+    const KEY_SPONSORS = 'fpspro_sponsors_clean_v1';
+    const KEY_PROFILE = 'fpspro_profile_clean_v1';
+    const KEY_WISHLIST = 'fpspro_wishlist_clean_v1';
+    const KEY_AUTH = 'fpspro_admin_auth_clean_v1';
 
-    const CATEGORIES = ['Tất cả', 'Build PC', 'PC', 'VGA', 'CPU', 'Màn hình', 'Chuột & Phím', 'Tai nghe', 'Combo Sinh Viên'];
+    const CATEGORIES = ['Tất cả', 'Build PC', 'PC', 'VGA', 'CPU', 'Màn hình', 'Chuột & Phím', 'Combo Sinh Viên'];
 
     const defaultProfile = {
       name: 'FPS Pro',
       bio: 'Build PC tối ưu P/P • Cấu hình Build PC sẵn • VGA, CPU & Gaming Gear test thực chiến.',
       avatar: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80',
       bgVideo: '',
-      discordUrl: 'https://discord.com',
-      facebookUrl: 'https://facebook.com',
-      zaloUrl: 'https://zalo.me',
-      stats: [
-        { val: '50+ Gear', lbl: 'Đã test thực tế' },
-        { val: '100% Aff', lbl: 'Link gian hàng uy tín' },
-        { val: 'Free P/P', lbl: 'Tư vấn cấu hình' }
-      ]
     };
+
+    const defaultSponsors = [
+      {
+        id: 1,
+        name: 'Khang Minh PC Studio',
+        role: 'Shop bán',
+        zalo: '0901234567',
+        url: '',
+        imageUrl: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80',
+        avatarUrl: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=240&q=80',
+        note: 'Build PC sẵn, bảo hành 36T',
+      },
+      {
+        id: 2,
+        name: 'TechHouse Gear Lab',
+        role: 'Tài trợ',
+        zalo: '0987654321',
+        url: '',
+        imageUrl: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
+        avatarUrl: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=240&q=80',
+        note: 'Màn hình & chuột phím chính hãng',
+      },
+    ];
 
     const defaultProducts = [
       {
@@ -658,12 +412,9 @@
         category: 'Build PC',
         price: '16.890.000đ',
         oldPrice: '19.500.000đ',
-        badge: 'Best P/P',
-        coupon: 'FPSPC500',
         specs: ['i5-12400F', 'RTX 4060 8GB', 'RAM 16GB', 'NVMe 512GB'],
-        description: 'Cấu hình cân mượt Valorant, CS2, PUBG FHD max setting, tối ưu chi phí cho anh em cần dàn máy sẵn dùng.',
         imageUrl: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
+        link: 'https://shopee.vn',
       },
       {
         id: 2,
@@ -671,12 +422,9 @@
         category: 'Build PC',
         price: '28.500.000đ',
         oldPrice: '32.000.000đ',
-        badge: 'Pro Setup',
-        coupon: 'FPS2K1M',
         specs: ['Ryzen 7 7700', 'RTX 4070 Super', 'DDR5 32GB', 'NVMe 1TB'],
-        description: 'Dàn máy tối ưu cho dựng Premiere/CapCut 4K, stream ổn định và chiến AAA 2K mượt mà.',
         imageUrl: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
+        link: 'https://shopee.vn',
       },
       {
         id: 3,
@@ -684,88 +432,11 @@
         category: 'PC',
         price: '9.450.000đ',
         oldPrice: '11.200.000đ',
-        badge: 'Gọn Đẹp',
-        coupon: 'FPSMINI200',
         specs: ['i3-12100F', 'GTX 1660 Super', '16GB RAM', '512GB SSD'],
-        description: 'Thùng máy gọn gàng, tiết kiệm điện, phù hợp góc setup tối giản.',
         imageUrl: 'https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
+        link: 'https://shopee.vn',
       },
-      {
-        id: 4,
-        name: 'VGA RTX 4060 Ti 8GB OC 3 Fan',
-        category: 'VGA',
-        price: '10.690.000đ',
-        oldPrice: '12.100.000đ',
-        badge: 'Hot Deal',
-        coupon: 'VGA300K',
-        specs: ['DLSS 3', '8GB GDDR6', '3 Fan mát', 'PCIe 4.0'],
-        description: 'Nhiệt độ mát mẻ, quạt êm, nâng cấp trực tiếp cho dàn PC đang dùng nguồn 550W-650W.',
-        imageUrl: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
-      },
-      {
-        id: 5,
-        name: 'CPU Intel Core i5-14600KF Tray',
-        category: 'CPU',
-        price: '6.850.000đ',
-        oldPrice: '7.900.000đ',
-        badge: 'FPS Cao',
-        coupon: 'CPU150K',
-        specs: ['14 Nhân 20 Luồng', 'Up to 5.3GHz', 'LGA1700', 'Đa nhiệm mạnh'],
-        description: 'Hiệu năng đơn nhân & đa nhân rất khỏe trong tầm giá, kéo FPS ổn định cho game cạnh tranh.',
-        imageUrl: 'https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
-      },
-      {
-        id: 6,
-        name: 'Màn hình Gaming AOC 24G11ZE 240Hz IPS',
-        category: 'Màn hình',
-        price: '3.790.000đ',
-        oldPrice: '4.690.000đ',
-        badge: 'Best P/P',
-        coupon: 'AOC240HZ',
-        specs: ['24 inch FHD', 'Fast IPS', '240Hz', '0.5ms'],
-        description: 'Tần số quét 240Hz giá mềm, màu sắc tươi, rất hợp anh em FPS muốn nâng cấp mượt mà.',
-        imageUrl: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
-      },
-      {
-        id: 7,
-        name: 'Chuột Gaming Wireless 49g PixArt 3395',
-        category: 'Chuột & Phím',
-        price: '890.000đ',
-        oldPrice: '1.290.000đ',
-        badge: 'Siêu Nhẹ',
-        coupon: 'MOUSE80K',
-        specs: ['49g', 'PAW3395', '26000 DPI', 'Tri-mode'],
-        description: 'Form dễ làm quen, vẩy tâm nhẹ tay, pin trâu cho cả tuần cày rank.',
-        imageUrl: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
-      },
-      {
-        id: 8,
-        name: 'Combo Gaming Sinh Viên (Phím + Chuột + Pad)',
-        category: 'Combo Sinh Viên',
-        price: '459.000đ',
-        oldPrice: '690.000đ',
-        badge: 'Tiết Kiệm',
-        coupon: 'SV50K',
-        specs: ['LED RGB', 'Pad 80x30cm', 'Plug & Play', 'Bảo hành 12T'],
-        description: 'Trọn bộ khởi đầu gọn nhẹ cho sinh viên cần setup nhanh, chi phí thấp.',
-        imageUrl: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80',
-        link: 'https://shopee.vn'
-      }
     ];
-
-    let products = loadJson(STORAGE_KEY_PRODUCTS, defaultProducts);
-    let profile = loadJson(STORAGE_KEY_PROFILE, defaultProfile);
-    let wishlist = loadJson(STORAGE_KEY_WISHLIST, []);
-    let activeCategory = 'Tất cả';
-    let activePrice = 'all';
-    let wishlistOnly = false;
-    let brandTapCount = 0;
-    let brandTapTimer = null;
 
     function loadJson(key, fallback) {
       try {
@@ -776,40 +447,37 @@
       }
     }
 
+    let profile = loadJson(KEY_PROFILE, defaultProfile);
+    let sponsors = loadJson(KEY_SPONSORS, defaultSponsors);
+    let products = loadJson(KEY_PRODUCTS, defaultProducts);
+    let wishlist = loadJson(KEY_WISHLIST, []);
+    let activeCategory = 'Tất cả';
+    let activePrice = 'all';
+    let wishlistOnly = false;
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+
+    function escapeAttr(val) {
+      return String(val || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function getSponsorHref(s) {
+      const rawUrl = (s && s.url ? String(s.url) : '').trim();
+      if (rawUrl) return /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      const digits = String(s && s.zalo ? s.zalo : '').replace(/[^\d]/g, '');
+      if (!digits) return 'https://zalo.me';
+      const normalized = digits.startsWith('0') ? `84${digits.slice(1)}` : digits;
+      return `https://zalo.me/${normalized}`;
+    }
+
     function parseVnd(str) {
-      if (!str) return 0;
-      const digits = String(str).replace(/[^\d]/g, '');
-      return digits ? Number(digits) : 0;
-    }
-
-    function calcDiscount(priceStr, oldPriceStr) {
-      const p = parseVnd(priceStr);
-      const o = parseVnd(oldPriceStr);
-      if (!p || !o || o <= p) return null;
-      return Math.round(((o - p) / o) * 100);
-    }
-
-    function copyTextSafe(text) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
-      } catch {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch {}
-      ta.remove();
+      const d = String(str || '').replace(/[^\d]/g, '');
+      return d ? Number(d) : 0;
     }
 
     function showToast(msg) {
@@ -821,153 +489,118 @@
       showToast._t = setTimeout(() => {
         el.classList.remove('opacity-100', 'translate-y-0');
         el.classList.add('opacity-0', 'translate-y-3');
-      }, 2200);
-    }
-
-    function spawnConfetti(x, y) {
-      const colors = ['#8b5cf6', '#22d3ee', '#ec4899', '#34d399', '#fbbf24'];
-      for (let i = 0; i < 16; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = `${x}px`;
-        piece.style.top = `${y}px`;
-        piece.style.background = colors[i % colors.length];
-        piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 150}px`);
-        piece.style.setProperty('--dy', `${-40 - Math.random() * 120}px`);
-        piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 950);
-      }
-    }
-
-    function applyBgVideo() {
-      const videoEl = document.getElementById('bg-video');
-      const sourceEl = document.getElementById('bg-video-source');
-      const url = (profile.bgVideo || sourceEl.getAttribute('src') || '').trim();
-      if (url) {
-        if (sourceEl.getAttribute('src') !== url) {
-          sourceEl.setAttribute('src', url);
-          videoEl.load();
-        }
-        videoEl.style.opacity = '0.58';
-        videoEl.play().catch(() => {});
-      } else {
-        videoEl.style.opacity = '0';
-      }
+      }, 2000);
     }
 
     function renderProfile() {
       document.getElementById('profile-name').textContent = profile.name || 'FPS Pro';
       document.getElementById('profile-bio').textContent = profile.bio || '';
-      if (profile.avatar) document.getElementById('profile-avatar').src = profile.avatar;
-      const stats = profile.stats || defaultProfile.stats;
-      for (let i = 0; i < 3; i++) {
-        document.getElementById(`stat-${i + 1}-val`).textContent = stats[i]?.val || '';
-        document.getElementById(`stat-${i + 1}-lbl`).textContent = stats[i]?.lbl || '';
-      }
-      const dUrl = profile.discordUrl || defaultProfile.discordUrl;
-      const fUrl = profile.facebookUrl || defaultProfile.facebookUrl;
-      const zUrl = profile.zaloUrl || defaultProfile.zaloUrl;
-      document.getElementById('social-link-discord').href = dUrl;
-      document.getElementById('social-link-facebook').href = fUrl;
-      document.getElementById('social-link-zalo').href = zUrl;
-      document.getElementById('footer-link-discord').href = dUrl;
-      document.getElementById('footer-link-facebook').href = fUrl;
-      document.getElementById('footer-link-zalo').href = zUrl;
-
       document.getElementById('wishlist-count').textContent = wishlist.length;
-      applyBgVideo();
+      const video = document.getElementById('bg-video');
+      const source = document.getElementById('bg-video-source');
+      const url = (profile.bgVideo || '').trim();
+      if (url) {
+        source.src = url;
+        video.load();
+        video.style.opacity = '0.45';
+      } else {
+        video.style.opacity = '0';
+      }
+    }
+
+    function renderSponsors() {
+      const wrap = document.getElementById('sponsors-grid');
+      const section = document.getElementById('sponsors-section');
+      if (!Array.isArray(sponsors) || !sponsors.length) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      const fallbackCover = 'https://placehold.co/800x420/13171f/eef0f4?text=Partner+Store';
+      const fallbackAvatar = 'https://placehold.co/160x160/13171f/e5b567?text=SHOP';
+
+      wrap.innerHTML = sponsors.map(s => {
+        const href = escapeAttr(getSponsorHref(s));
+        const zaloLabel = escapeAttr((s.zalo || '').trim());
+        const nameSafe = escapeAttr(s.name || 'Shop đối tác');
+        const roleSafe = escapeAttr(s.role || 'Shop bán');
+        const noteSafe = escapeAttr(s.note || '');
+        const coverSrc = escapeAttr((s.imageUrl && s.imageUrl.trim()) || fallbackCover);
+        const avatarSrc = escapeAttr((s.avatarUrl && s.avatarUrl.trim()) || (s.imageUrl && s.imageUrl.trim()) || fallbackAvatar);
+
+        return `
+          <a href="${href}" target="_blank" rel="noopener noreferrer" class="sponsor-card flex flex-col justify-between group">
+            <div>
+              <div class="relative h-24 w-full overflow-hidden bg-[#0e1218] border-b border-white/[0.08]">
+                <img src="${coverSrc}" onerror="this.onerror=null;this.src='${fallbackCover}'" alt="${nameSafe}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121620] via-[#121620]/30 to-transparent"></div>
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-[#0d1015]/85 border border-[#e5b567]/35 px-2.5 py-0.5 text-[10.5px] font-mono uppercase text-[#e5b567]">${roleSafe}</span>
+                <span class="absolute top-2.5 right-2.5 rounded-full bg-[#e5b567] text-[#0c0e13] p-1.5">
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <div class="px-4 pb-2.5 -mt-7 relative z-10 flex items-end gap-3">
+                <div class="sponsor-avatar-ring w-14 h-14 shrink-0">
+                  <img src="${avatarSrc}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="${nameSafe}" loading="lazy" class="w-full h-full object-cover rounded-full bg-[#0e1218]" />
+                </div>
+                <div class="min-w-0 pb-0.5">
+                  <h3 class="font-display text-base font-bold text-white truncate group-hover:text-[#e5b567] transition">${nameSafe}</h3>
+                  ${noteSafe ? `<p class="text-xs text-zinc-400 truncate">${noteSafe}</p>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="mx-4 mb-3.5 mt-1 pt-2.5 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 font-mono text-zinc-100 bg-white/[0.05] border border-white/[0.08] rounded-lg px-2.5 py-1">
+                <span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+                Zalo: ${zaloLabel || 'Liên hệ'}
+              </span>
+              <span class="inline-flex items-center gap-1 font-semibold text-[#e5b567]">
+                Vào shop <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </a>
+        `;
+      }).join('');
+      lucide.createIcons();
     }
 
     function renderCategoryTabs() {
       const wrap = document.getElementById('category-tabs');
       wrap.innerHTML = CATEGORIES.map(cat => {
         const active = !wishlistOnly && activeCategory === cat;
-        return `
-          <button onclick="setCategory('${cat.replace(/'/g, "\'")}')"
-            class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium border transition shrink-0 whitespace-nowrap min-h-[38px] ${
-              active
-                ? 'bg-[#e4e7ec] border-[#e4e7ec] text-[#0e1117] font-semibold'
-                : 'bg-[#141821]/85 border-white/[0.08] text-zinc-300 hover:bg-white/[0.08]'
-            }">
-            ${cat}
-          </button>
-        `;
+        return `<button onclick="setCategory('${cat}')" class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium border shrink-0 ${active ? 'bg-white text-zinc-950 border-white' : 'bg-black/40 border-white/10 text-zinc-300'}">${cat}</button>`;
       }).join('');
     }
 
     function updatePriceButtons() {
       document.querySelectorAll('.price-btn').forEach(btn => {
-        const isActive = btn.dataset.price === activePrice;
-        btn.className = `price-btn rounded-lg px-3 py-1.5 text-xs font-medium border transition shrink-0 whitespace-nowrap ${
-          isActive
-            ? 'bg-white/[0.12] border-white/25 text-white'
-            : 'bg-[#141821]/75 border-white/[0.07] text-zinc-400 hover:text-zinc-200'
-        }`;
+        const active = btn.dataset.price === activePrice;
+        btn.className = `price-btn rounded-lg px-3 py-1.5 text-xs font-medium border shrink-0 ${active ? 'bg-[#e5b567]/20 border-[#e5b567]/50 text-[#e5b567]' : 'bg-black/35 border-white/10 text-zinc-400'}`;
       });
     }
 
-    function setCategory(cat) {
-      wishlistOnly = false;
-      activeCategory = cat;
-      updateWishlistButton();
-      renderCategoryTabs();
-      renderProducts();
-    }
+    function setCategory(cat) { wishlistOnly = false; activeCategory = cat; renderCategoryTabs(); renderProducts(); }
+    function setPriceFilter(r) { activePrice = r; updatePriceButtons(); renderProducts(); }
+    function toggleWishlistFilter() { wishlistOnly = !wishlistOnly; renderCategoryTabs(); renderProducts(); }
+    function resetFilters() { activeCategory = 'Tất cả'; activePrice = 'all'; wishlistOnly = false; document.getElementById('search-input').value = ''; updatePriceButtons(); renderCategoryTabs(); renderProducts(); }
 
-    function setPriceFilter(range) {
-      activePrice = range;
-      updatePriceButtons();
-      renderProducts();
-    }
-
-    function toggleWishlistFilter() {
-      wishlistOnly = !wishlistOnly;
-      updateWishlistButton();
-      renderCategoryTabs();
-      renderProducts();
-    }
-
-    function updateWishlistButton() {
-      const btn = document.getElementById('btn-wishlist');
-      btn.classList.toggle('ring-2', wishlistOnly);
-      btn.classList.toggle('ring-rose-400', wishlistOnly);
-    }
-
-    function resetFilters() {
-      activeCategory = 'Tất cả';
-      activePrice = 'all';
-      wishlistOnly = false;
-      document.getElementById('search-input').value = '';
-      updateWishlistButton();
-      updatePriceButtons();
-      renderCategoryTabs();
-      renderProducts();
+    function matchPrice(v) {
+      if (activePrice === 'all') return true;
+      if (activePrice === 'under-500') return v > 0 && v < 500000;
+      if (activePrice === '500-2m') return v >= 500000 && v <= 2000000;
+      if (activePrice === '2m-10m') return v > 2000000 && v <= 10000000;
+      if (activePrice === 'over-10m') return v > 10000000;
+      return true;
     }
 
     function toggleHeart(id, ev) {
       ev.stopPropagation();
-      const idx = wishlist.indexOf(id);
-      if (idx >= 0) {
-        wishlist.splice(idx, 1);
-        showToast('Đã bỏ khỏi danh sách lưu');
-      } else {
-        wishlist.push(id);
-        spawnConfetti(ev.clientX, ev.clientY);
-        showToast('Đã lưu vào Wishlist');
-      }
-      localStorage.setItem(STORAGE_KEY_WISHLIST, JSON.stringify(wishlist));
+      const i = wishlist.indexOf(id);
+      if (i >= 0) wishlist.splice(i, 1); else wishlist.push(id);
+      localStorage.setItem(KEY_WISHLIST, JSON.stringify(wishlist));
       renderProfile();
       renderProducts();
-    }
-
-    function matchPrice(priceVal) {
-      if (activePrice === 'all') return true;
-      if (activePrice === 'under-500') return priceVal > 0 && priceVal < 500000;
-      if (activePrice === '500-2m') return priceVal >= 500000 && priceVal <= 2000000;
-      if (activePrice === '2m-10m') return priceVal > 2000000 && priceVal <= 10000000;
-      if (activePrice === 'over-10m') return priceVal > 10000000;
-      return true;
     }
 
     function renderProducts() {
@@ -977,278 +610,98 @@
         if (!wishlistOnly && activeCategory !== 'Tất cả' && p.category !== activeCategory) return false;
         if (!matchPrice(parseVnd(p.price))) return false;
         if (!q) return true;
-        const hay = `${p.name} ${p.category} ${(p.specs || []).join(' ')} ${p.description || ''}`.toLowerCase();
-        return hay.includes(q);
+        return `${p.name} ${p.category} ${(p.specs || []).join(' ')}`.toLowerCase().includes(q);
       });
 
       const grid = document.getElementById('products-grid');
       const empty = document.getElementById('empty-state');
-
-      if (!list.length) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
+      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
 
       grid.innerHTML = list.map(p => {
-        const discount = calcDiscount(p.price, p.oldPrice);
         const liked = wishlist.includes(p.id);
-        const specsHtml = (p.specs || []).slice(0, 4).map(s =>
-          `<span class="rounded-md bg-white/[0.07] border border-white/[0.09] px-2 py-0.5 text-[11px] text-zinc-200">${s}</span>`
-        ).join('');
-
+        const specs = (p.specs || []).slice(0, 4).map(s => `<span class="rounded-md bg-white/[0.06] border border-white/[0.08] px-2 py-0.5 text-[11px] text-zinc-200">${escapeAttr(s)}</span>`).join('');
         return `
-          <article class="product-card flex flex-col justify-between p-3.5 sm:p-4" data-tilt>
+          <article class="product-card flex flex-col justify-between p-4">
             <div>
-              <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#0e1218] mb-3.5">
-                <img src="${p.imageUrl || 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition duration-500 hover:scale-[1.03]" />
-                <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
-                  <span class="rounded-full bg-[#0d1015]/85 border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200">${p.category}</span>
-                  ${p.badge ? `<span class="rounded-full bg-white/[0.14] border border-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white">${p.badge}</span>` : ''}
-                  ${discount ? `<span class="rounded-full bg-[#0d1015]/85 border border-white/15 px-2 py-0.5 text-[11px] font-mono text-zinc-200">-${discount}%</span>` : ''}
-                </div>
-                <button onclick="toggleHeart(${p.id}, event)" aria-label="Lưu sản phẩm" class="absolute top-2.5 right-2.5 rounded-full bg-[#0d1015]/80 hover:bg-[#0d1015] border border-white/10 p-2 transition">
-                  <i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-white text-white' : 'text-zinc-300'}"></i>
+              <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-900 mb-3.5">
+                <img src="${escapeAttr(p.imageUrl || '')}" alt="${escapeAttr(p.name)}" loading="lazy" class="w-full h-full object-cover" />
+                <button onclick="toggleHeart(${p.id}, event)" class="absolute top-2.5 right-2.5 rounded-full bg-black/65 border border-white/15 p-2">
+                  <i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-rose-500 text-rose-500' : 'text-zinc-200'}"></i>
                 </button>
               </div>
-
-              <h2 class="font-display text-base sm:text-[17px] font-bold text-white leading-snug line-clamp-2">${p.name}</h2>
-              <div class="flex flex-wrap gap-1.5 mt-2.5">${specsHtml}</div>
+              <h3 class="font-display text-base font-bold text-white line-clamp-2">${escapeAttr(p.name)}</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">${specs}</div>
             </div>
-
-            <div class="mt-4 pt-3 border-t border-white/[0.07]">
+            <div class="mt-4 pt-3 border-t border-white/[0.08]">
               <div class="flex items-baseline gap-2 mb-3">
-                <span class="font-mono tabular-price text-lg font-bold text-white">${p.price}</span>
-                ${p.oldPrice ? `<span class="text-xs text-zinc-500 line-through font-mono tabular-price">${p.oldPrice}</span>` : ''}
+                <span class="font-mono tabular-price text-lg font-bold text-white">${escapeAttr(p.price)}</span>
+                ${p.oldPrice ? `<span class="text-xs text-zinc-500 line-through">${escapeAttr(p.oldPrice)}</span>` : ''}
               </div>
               <div class="flex items-center gap-2">
-                <a href="${p.link || '#'}" target="_blank" rel="noopener noreferrer" class="shimmer-btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold min-h-[44px]">
-                  <span>Săn Deal Ngay</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-                <button onclick="openQuickView(${p.id})" class="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] px-3 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 transition min-h-[44px]">
-                  Xem nhanh
-                </button>
+                <a href="${escapeAttr(p.link || '#')}" target="_blank" rel="noopener noreferrer" class="flex-1 rounded-xl bg-[#e5b567] text-[#0b0d12] font-semibold text-xs sm:text-sm py-2.5 text-center">Săn Deal Ngay</a>
+                <button onclick="openQuickView(${p.id})" class="rounded-xl bg-white/[0.08] border border-white/12 px-3 py-2.5 text-xs sm:text-sm text-white">Xem nhanh</button>
               </div>
             </div>
           </article>
         `;
       }).join('');
-
       lucide.createIcons();
-      bindCardTilt();
-    }
-
-    function bindCardTilt() {
-      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      document.querySelectorAll('[data-tilt]').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          const x = e.clientX - r.left;
-          const y = e.clientY - r.top;
-          const rx = ((y / r.height) - 0.5) * -7;
-          const ry = ((x / r.width) - 0.5) * 7;
-          card.style.setProperty('--mx', `${x}px`);
-          card.style.setProperty('--my', `${y}px`);
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      });
     }
 
     function openQuickView(id) {
-      const p = products.find(item => item.id === id);
+      const p = products.find(x => x.id === id);
       if (!p) return;
-      const specs = (p.specs || []).map(s => `<span class="rounded-full bg-violet-500/15 border border-violet-400/30 px-2.5 py-1 text-xs text-violet-200">${s}</span>`).join('');
       document.getElementById('quickview-content').innerHTML = `
-        <div class="aspect-[16/9] w-full rounded-xl overflow-hidden bg-zinc-900 mb-4">
-          <img src="${p.imageUrl || 'https://placehold.co/800x450/0f172a/22d3ee?text=FPS+Pro'}" onerror="this.src='https://placehold.co/800x450/0f172a/22d3ee?text=FPS+Pro'" alt="${p.name}" class="w-full h-full object-cover" />
-        </div>
-        <div class="flex items-center gap-2 text-xs text-cyan-300 font-semibold mb-1">${p.category}${p.badge ? ` • ${p.badge}` : ''}</div>
-        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">${p.name}</h3>
-        <div class="flex items-baseline gap-2.5 mt-2">
-          <span class="font-display text-2xl font-bold text-cyan-300">${p.price}</span>
-          ${p.oldPrice ? `<span class="text-sm text-zinc-500 line-through">${p.oldPrice}</span>` : ''}
-        </div>
-        <p class="text-sm text-zinc-300 mt-3 leading-relaxed">${p.description || ''}</p>
-        <div class="flex flex-wrap gap-1.5 mt-3">${specs}</div>
-        ${p.coupon ? `
-          <div class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-white/[0.05] border border-dashed border-cyan-400/40 px-3.5 py-2.5">
-            <div>
-              <div class="text-[11px] text-zinc-400">Mã giảm giá</div>
-              <div class="font-mono text-sm font-bold text-cyan-200">${p.coupon}</div>
-            </div>
-            <button onclick="copyCoupon('${p.coupon}', event)" class="rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 px-3 py-1.5 text-xs font-semibold text-cyan-100 min-h-[38px]">Copy mã</button>
-          </div>
-        ` : ''}
-        <a href="${p.link || '#'}" target="_blank" rel="noopener noreferrer" class="shimmer-btn mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white min-h-[44px]">
-          <span>Đi tới link Affiliate</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
+        <img src="${escapeAttr(p.imageUrl || '')}" alt="${escapeAttr(p.name)}" class="w-full aspect-[16/9] object-cover rounded-xl mb-4" />
+        <h3 class="font-display text-xl font-bold text-white">${escapeAttr(p.name)}</h3>
+        <div class="font-mono text-2xl font-bold text-[#e5b567] mt-2">${escapeAttr(p.price)}</div>
+        <a href="${escapeAttr(p.link || '#')}" target="_blank" rel="noopener noreferrer" class="mt-4 block w-full rounded-xl bg-[#e5b567] text-[#0b0d12] font-semibold py-3 text-center text-sm">Đi tới link Affiliate</a>
       `;
-      const modal = document.getElementById('quickview-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
+      const m = document.getElementById('quickview-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
+    function closeQuickView() { const m = document.getElementById('quickview-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function closeQuickView() {
-      const modal = document.getElementById('quickview-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function copyCoupon(code, ev) {
-      copyTextSafe(code);
-      if (ev) spawnConfetti(ev.clientX, ev.clientY);
-      showToast(`Đã copy mã ${code}`);
-    }
-
-    function shareBio() {
-      copyTextSafe(window.location.href);
-      showToast('Đã sao chép link Bio FPS Pro');
-    }
-
-    function openSubscribeModal() {
-      const m = document.getElementById('subscribe-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeSubscribeModal() {
-      const m = document.getElementById('subscribe-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function submitSubscribe(e) {
-      e.preventDefault();
-      closeSubscribeModal();
-      showToast('Đã đăng ký nhận deal thành công!');
-    }
-
-    function revealAdminTrigger() {
-      document.getElementById('admin-trigger-wrap').classList.remove('hidden');
-    }
+    function shareBio() { navigator.clipboard?.writeText(window.location.href); showToast('Đã sao chép link Bio'); }
 
     function handleBrandTap() {
       brandTapCount++;
       clearTimeout(brandTapTimer);
       brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1400);
-      if (brandTapCount >= 5) {
-        brandTapCount = 0;
-        revealAdminTrigger();
-        openAdminGate();
-      }
+      if (brandTapCount >= 5) { brandTapCount = 0; document.getElementById('admin-trigger-wrap').classList.remove('hidden'); openAdminGate(); }
     }
 
     function openAdminGate() {
-      if (sessionStorage.getItem(SESSION_KEY_AUTH) === '1') {
-        openAdminModal();
-        return;
-      }
+      if (sessionStorage.getItem(KEY_AUTH) === '1') return openAdminModal();
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-error').classList.add('hidden');
-      const m = document.getElementById('pin-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      setTimeout(() => document.getElementById('pin-input').focus(), 80);
+      const m = document.getElementById('pin-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closePinModal() {
-      const m = document.getElementById('pin-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
+    function closePinModal() { const m = document.getElementById('pin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function verifyPin(e) {
       e.preventDefault();
-      const val = document.getElementById('pin-input').value.trim();
-      if (val === ADMIN_PIN) {
-        sessionStorage.setItem(SESSION_KEY_AUTH, '1');
-        closePinModal();
-        openAdminModal();
-      } else {
-        document.getElementById('pin-error').classList.remove('hidden');
-      }
+      if (document.getElementById('pin-input').value.trim() === ADMIN_PIN) {
+        sessionStorage.setItem(KEY_AUTH, '1'); closePinModal(); openAdminModal();
+      } else { document.getElementById('pin-error').classList.remove('hidden'); }
     }
-
-    function lockAdminSession() {
-      sessionStorage.removeItem(SESSION_KEY_AUTH);
-      closeAdminModal();
-      showToast('Đã khóa phiên quản trị');
-    }
+    function lockAdminSession() { sessionStorage.removeItem(KEY_AUTH); closeAdminModal(); }
 
     function openAdminModal() {
-      if (sessionStorage.getItem(SESSION_KEY_AUTH) !== '1') return openAdminGate();
       switchAdminTab('products');
-      fillProfileForm();
-      renderAdminProductList();
-      document.getElementById('json-backup-area').value = JSON.stringify(products, null, 2);
-      const m = document.getElementById('admin-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      renderAdminLists();
+      document.getElementById('cfg-name').value = profile.name || '';
+      document.getElementById('cfg-video').value = profile.bgVideo || '';
+      document.getElementById('cfg-bio').value = profile.bio || '';
+      const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closeAdminModal() {
-      const m = document.getElementById('admin-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
+    function closeAdminModal() { const m = document.getElementById('admin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function switchAdminTab(tab) {
-      ['products', 'profile', 'backup'].forEach(t => {
-        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+      ['products', 'sponsors', 'profile'].forEach(t => document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.admin-tab').forEach(b => {
+        b.className = `admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold shrink-0 ${b.dataset.tab === tab ? 'bg-[#e5b567] text-[#0b0d12]' : 'bg-white/[0.05] text-zinc-400'}`;
       });
-      document.querySelectorAll('.admin-tab').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = `admin-tab rounded-lg px-3.5 py-2 text-xs font-semibold transition shrink-0 ${
-          active ? 'bg-violet-600 text-white' : 'bg-white/[0.05] text-zinc-400 hover:text-white'
-        }`;
-      });
-      if (tab === 'backup') {
-        document.getElementById('json-backup-area').value = JSON.stringify(products, null, 2);
-      }
-    }
-
-    function resetProductForm() {
-      document.getElementById('form-title').textContent = 'Thêm sản phẩm / cấu hình mới';
-      document.getElementById('product-form').reset();
-      document.getElementById('prod-id').value = '';
-    }
-
-    function editProduct(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('form-title').textContent = `Đang sửa: ${p.name}`;
-      document.getElementById('prod-id').value = p.id;
-      document.getElementById('prod-name').value = p.name || '';
-      document.getElementById('prod-category').value = p.category || 'Build PC';
-      document.getElementById('prod-price').value = p.price || '';
-      document.getElementById('prod-old-price').value = p.oldPrice || '';
-      document.getElementById('prod-badge').value = p.badge || '';
-      document.getElementById('prod-coupon').value = p.coupon || '';
-      document.getElementById('prod-specs').value = (p.specs || []).join(', ');
-      document.getElementById('prod-image').value = p.imageUrl || '';
-      document.getElementById('prod-link').value = p.link || '';
-      document.getElementById('prod-desc').value = p.description || '';
-    }
-
-    function duplicateProduct(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-      const nextId = products.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
-      const copy = { ...structuredClone(p), id: nextId, name: `${p.name} (Bản sao)` };
-      products.unshift(copy);
-      persistProducts();
-      showToast('Đã nhân bản sản phẩm');
-    }
-
-    function deleteProduct(id) {
-      products = products.filter(item => item.id !== id);
-      persistProducts();
-      showToast('Đã xóa sản phẩm');
     }
 
     function saveProductForm(e) {
@@ -1261,181 +714,99 @@
         category: document.getElementById('prod-category').value,
         price: document.getElementById('prod-price').value.trim(),
         oldPrice: document.getElementById('prod-old-price').value.trim(),
-        badge: document.getElementById('prod-badge').value.trim(),
-        coupon: document.getElementById('prod-coupon').value.trim(),
         specs: document.getElementById('prod-specs').value.split(',').map(s => s.trim()).filter(Boolean),
         imageUrl: document.getElementById('prod-image').value.trim(),
         link: document.getElementById('prod-link').value.trim(),
-        description: document.getElementById('prod-desc').value.trim()
       };
-
-      const idx = products.findIndex(x => x.id === id);
-      if (idx >= 0) products[idx] = item;
-      else products.unshift(item);
-
-      persistProducts();
-      resetProductForm();
-      showToast('Đã lưu sản phẩm');
+      const i = products.findIndex(x => x.id === id);
+      if (i >= 0) products[i] = item; else products.unshift(item);
+      localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-id').value = '';
+      renderProducts(); renderAdminLists(); showToast('Đã lưu sản phẩm');
     }
 
-    function persistProducts() {
-      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
-      renderProducts();
-      renderAdminProductList();
-      document.getElementById('json-backup-area').value = JSON.stringify(products, null, 2);
+    function saveSponsorForm(e) {
+      e.preventDefault();
+      if (!Array.isArray(sponsors)) sponsors = [];
+      const rawId = document.getElementById('sponsor-id').value;
+      const id = rawId ? Number(rawId) : sponsors.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+      const item = {
+        id,
+        name: document.getElementById('sponsor-name').value.trim(),
+        role: document.getElementById('sponsor-role').value.trim() || 'Shop bán',
+        zalo: document.getElementById('sponsor-zalo').value.trim(),
+        url: document.getElementById('sponsor-url').value.trim(),
+        imageUrl: document.getElementById('sponsor-image').value.trim(),
+        avatarUrl: document.getElementById('sponsor-avatar').value.trim(),
+        note: document.getElementById('sponsor-note').value.trim(),
+      };
+      const i = sponsors.findIndex(x => x.id === id);
+      if (i >= 0) sponsors[i] = item; else sponsors.unshift(item);
+      localStorage.setItem(KEY_SPONSORS, JSON.stringify(sponsors));
+      document.getElementById('sponsor-form').reset();
+      document.getElementById('sponsor-id').value = '';
+      renderSponsors(); renderAdminLists(); showToast('Đã lưu Shop / Tài trợ');
     }
 
-    function renderAdminProductList() {
-      const wrap = document.getElementById('admin-product-list');
-      wrap.innerHTML = products.map(p => `
-        <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 p-3">
-          <div class="min-w-0">
-            <div class="text-sm font-semibold text-white truncate">${p.name}</div>
-            <div class="text-xs text-zinc-400">${p.category} • ${p.price}</div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="editProduct(${p.id})" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs text-white">Sửa</button>
-            <button onclick="duplicateProduct(${p.id})" class="rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 px-2.5 py-1.5 text-xs text-cyan-200">Nhân bản</button>
-            <button onclick="deleteProduct(${p.id})" class="rounded-lg bg-rose-500/20 hover:bg-rose-500/30 px-2.5 py-1.5 text-xs text-rose-200">Xóa</button>
+    function editSponsor(id) {
+      const s = sponsors.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('sponsor-id').value = s.id;
+      document.getElementById('sponsor-name').value = s.name || '';
+      document.getElementById('sponsor-role').value = s.role || '';
+      document.getElementById('sponsor-zalo').value = s.zalo || '';
+      document.getElementById('sponsor-url').value = s.url || '';
+      document.getElementById('sponsor-image').value = s.imageUrl || '';
+      document.getElementById('sponsor-avatar').value = s.avatarUrl || '';
+      document.getElementById('sponsor-note').value = s.note || '';
+    }
+
+    function deleteSponsor(id) {
+      sponsors = sponsors.filter(x => x.id !== id);
+      localStorage.setItem(KEY_SPONSORS, JSON.stringify(sponsors));
+      renderSponsors(); renderAdminLists();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(x => x.id !== id);
+      localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
+      renderProducts(); renderAdminLists();
+    }
+
+    function saveProfileForm() {
+      profile = { ...profile, name: document.getElementById('cfg-name').value.trim() || 'FPS Pro', bgVideo: document.getElementById('cfg-video').value.trim(), bio: document.getElementById('cfg-bio').value.trim() };
+      localStorage.setItem(KEY_PROFILE, JSON.stringify(profile));
+      renderProfile(); showToast('Đã cập nhật kênh');
+    }
+
+    function renderAdminLists() {
+      document.getElementById('admin-product-list').innerHTML = products.map(p => `
+        <div class="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 p-3 text-xs">
+          <span class="text-white font-medium truncate">${escapeAttr(p.name)}</span>
+          <button onclick="deleteProduct(${p.id})" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-200">Xóa</button>
+        </div>
+      `).join('');
+      document.getElementById('admin-sponsor-list').innerHTML = sponsors.map(s => `
+        <div class="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 p-3 text-xs">
+          <span class="text-white font-medium truncate">${escapeAttr(s.name)} • ${escapeAttr(s.zalo)}</span>
+          <div class="flex gap-1.5">
+            <button onclick="editSponsor(${s.id})" class="rounded-lg bg-white/10 px-2.5 py-1 text-white">Sửa</button>
+            <button onclick="deleteSponsor(${s.id})" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-200">Xóa</button>
           </div>
         </div>
       `).join('');
     }
 
-    function fillProfileForm() {
-      document.getElementById('cfg-name').value = profile.name || '';
-      document.getElementById('cfg-avatar').value = profile.avatar || '';
-      document.getElementById('cfg-video').value = profile.bgVideo || '';
-      document.getElementById('cfg-discord').value = profile.discordUrl || '';
-      document.getElementById('cfg-facebook').value = profile.facebookUrl || '';
-      document.getElementById('cfg-zalo').value = profile.zaloUrl || '';
-      document.getElementById('cfg-bio').value = profile.bio || '';
-      const s = profile.stats || defaultProfile.stats;
-      document.getElementById('cfg-s1v').value = s[0]?.val || '';
-      document.getElementById('cfg-s1l').value = s[0]?.lbl || '';
-      document.getElementById('cfg-s2v').value = s[1]?.val || '';
-      document.getElementById('cfg-s2l').value = s[1]?.lbl || '';
-      document.getElementById('cfg-s3v').value = s[2]?.val || '';
-      document.getElementById('cfg-s3l').value = s[2]?.lbl || '';
-    }
-
-    function saveProfileForm() {
-      profile = {
-        name: document.getElementById('cfg-name').value.trim() || 'FPS Pro',
-        avatar: document.getElementById('cfg-avatar').value.trim(),
-        bgVideo: document.getElementById('cfg-video').value.trim(),
-        discordUrl: document.getElementById('cfg-discord').value.trim() || defaultProfile.discordUrl,
-        facebookUrl: document.getElementById('cfg-facebook').value.trim() || defaultProfile.facebookUrl,
-        zaloUrl: document.getElementById('cfg-zalo').value.trim() || defaultProfile.zaloUrl,
-        bio: document.getElementById('cfg-bio').value.trim(),
-        stats: [
-          { val: document.getElementById('cfg-s1v').value.trim(), lbl: document.getElementById('cfg-s1l').value.trim() },
-          { val: document.getElementById('cfg-s2v').value.trim(), lbl: document.getElementById('cfg-s2l').value.trim() },
-          { val: document.getElementById('cfg-s3v').value.trim(), lbl: document.getElementById('cfg-s3l').value.trim() }
-        ]
-      };
-      localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profile));
-      renderProfile();
-      showToast('Đã cập nhật kênh, MXH & video nền');
-    }
-
-    function copyJsonBackup() {
-      const text = document.getElementById('json-backup-area').value;
-      copyTextSafe(text);
-      showToast('Đã copy JSON');
-    }
-
-    function importJsonBackup() {
-      try {
-        const parsed = JSON.parse(document.getElementById('json-backup-area').value);
-        if (!Array.isArray(parsed)) throw new Error('Invalid');
-        products = parsed;
-        persistProducts();
-        showToast('Đã import JSON thành công');
-      } catch {
-        showToast('JSON không hợp lệ');
-      }
-    }
-
-    function restoreDefaults() {
-      products = structuredClone(defaultProducts);
-      profile = structuredClone(defaultProfile);
-      localStorage.removeItem(STORAGE_KEY_PRODUCTS);
-      localStorage.removeItem(STORAGE_KEY_PROFILE);
-      renderProfile();
-      persistProducts();
-      fillProfileForm();
-      showToast('Đã khôi phục mặc định');
-    }
-
-    function initParticles() {
-      const canvas = document.getElementById('particle-canvas');
-      const ctx = canvas.getContext('2d');
-      let w, h, dots;
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-        const count = Math.min(40, Math.floor((w * h) / 42000));
-        dots = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.5 + 0.6
-        }));
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < dots.length; i++) {
-          const a = dots[i];
-          a.x += a.vx; a.y += a.vy;
-          if (a.x < 0 || a.x > w) a.vx *= -1;
-          if (a.y < 0 || a.y > h) a.vy *= -1;
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(167, 139, 250, 0.4)';
-          ctx.fill();
-
-          for (let j = i + 1; j < dots.length; j++) {
-            const b = dots[j];
-            const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (dist < 110) {
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 110) * 0.12})`;
-              ctx.lineWidth = 0.7;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-      tick();
-    }
-
-    window.addEventListener('scroll', () => {
-      const doc = document.documentElement;
-      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight || 1)) * 100;
-      document.getElementById('scroll-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    }, { passive: true });
-
     document.getElementById('year').textContent = new Date().getFullYear();
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('admin') === '1' || sessionStorage.getItem(SESSION_KEY_AUTH) === '1') {
-      revealAdminTrigger();
+    if (new URLSearchParams(location.search).get('admin') === '1' || sessionStorage.getItem(KEY_AUTH) === '1') {
+      document.getElementById('admin-trigger-wrap').classList.remove('hidden');
     }
-
     renderProfile();
+    renderSponsors();
     updatePriceButtons();
     renderCategoryTabs();
     renderProducts();
-    initParticles();
     lucide.createIcons();
   </script>
 </body>
