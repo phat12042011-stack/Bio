@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FPS Pro — Link-in-Bio Build PC, VGA, CPU & Gaming Gear</title>
+  <title>FPS Pro — Link-in-Bio Build PC, VGA, CPU &amp; Gaming Gear</title>
   <meta name="description" content="FPS Pro — Build PC tối ưu P/P, cấu hình Build PC sẵn, VGA, CPU, màn hình và Gaming Gear chính hãng." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -202,7 +202,7 @@
   <div id="bg-video-overlay"></div>
 
   <main class="relative z-10 mx-auto w-full max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-16">
-    <!-- PROFILE HEADER (NO TOP BANNER) -->
+    <!-- PROFILE HEADER -->
     <section class="studio-card p-5 sm:p-7 mb-6">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-white/[0.08]">
         <div class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase accent-text bg-white/[0.04] border accent-border rounded-full px-3.5 py-1.5">
@@ -228,13 +228,13 @@
         </div>
         <div class="space-y-2.5 min-w-0 flex-1">
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h1 id="profile-name" onclick="handleBrandTap()" title="Nhấn 5 lần để mở Admin Panel" class="font-display text-2xl sm:text-3xl font-extrabold text-white cursor-pointer select-none tracking-tight">FPS Pro</h1>
+            <h1 id="profile-name" onclick="handleBrandTap()" class="font-display text-2xl sm:text-3xl font-extrabold text-white cursor-pointer select-none tracking-tight">FPS Pro</h1>
             <span class="inline-flex items-center gap-1 rounded-full accent-bg-soft border accent-border px-2.5 py-0.5 text-[11px] font-semibold accent-text">
               <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Creator
             </span>
           </div>
           <p id="profile-bio" class="text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Build PC tối ưu P/P • Cấu hình Build PC sẵn • VGA, CPU & Gaming Gear test thực chiến.
+            Build PC tối ưu P/P • Cấu hình Build PC sẵn • VGA, CPU &amp; Gaming Gear test thực chiến.
           </p>
           <div class="flex items-center gap-2 flex-wrap pt-0.5">
             <a id="link-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-pill">
@@ -313,10 +313,12 @@
 
     <footer class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <p>© <span id="year"></span> <span id="footer-brand" class="text-slate-200 font-medium">FPS Pro</span> — Link-in-Bio Affiliate Build PC &amp; Gaming Gear.</p>
-      <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/12 px-3 py-1.5 text-slate-300 hover:text-white font-medium transition">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5 accent-text"></i>
-        <span>Quản lý</span>
-      </button>
+      <div id="admin-trigger-wrap" class="hidden">
+        <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/12 px-3 py-1.5 text-slate-300 hover:text-white font-medium transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 accent-text"></i>
+          <span>Quản lý</span>
+        </button>
+      </div>
     </footer>
   </main>
 
@@ -336,7 +338,7 @@
         <i data-lucide="lock" class="w-5 h-5 accent-text"></i>
       </div>
       <h3 class="font-display text-xl font-bold text-white">Đăng nhập Quản trị</h3>
-      <p class="text-xs text-slate-400 mt-1">Nhập mã PIN để mở Admin Panel (mặc định: <span class="font-mono text-slate-200">1204</span>).</p>
+      <p class="text-xs text-slate-400 mt-1">Nhập mã PIN để mở bảng quản lý.</p>
       <form onsubmit="verifyPin(event)" class="mt-4 space-y-3">
         <input id="pin-input" type="password" inputmode="numeric" required placeholder="••••" class="w-full rounded-xl bg-black/55 border border-white/15 px-4 py-3 text-center font-mono text-xl tracking-[0.45em] text-white focus:outline-none focus:border-[var(--accent)]" />
         <p id="pin-error" class="hidden text-xs text-rose-400">Mã PIN không chính xác.</p>
@@ -844,7 +846,11 @@
       brandTapCount++;
       clearTimeout(brandTapTimer);
       brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1400);
-      if (brandTapCount >= 5) { brandTapCount = 0; openAdminGate(); }
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        document.getElementById('admin-trigger-wrap').classList.remove('hidden');
+        openAdminGate();
+      }
     }
 
     function openAdminGate() {
@@ -857,10 +863,19 @@
     function verifyPin(e) {
       e.preventDefault();
       if (document.getElementById('pin-input').value.trim() === getAdminPin()) {
-        sessionStorage.setItem(KEY_AUTH, '1'); closePinModal(); openAdminModal();
+        sessionStorage.setItem(KEY_AUTH, '1');
+        document.getElementById('admin-trigger-wrap').classList.remove('hidden');
+        closePinModal(); openAdminModal();
       } else { document.getElementById('pin-error').classList.remove('hidden'); }
     }
-    function lockAdminSession() { sessionStorage.removeItem(KEY_AUTH); closeAdminModal(); showToast('Đã khóa Admin Panel'); }
+    function lockAdminSession() {
+      sessionStorage.removeItem(KEY_AUTH);
+      if (new URLSearchParams(location.search).get('admin') !== '1') {
+        document.getElementById('admin-trigger-wrap').classList.add('hidden');
+      }
+      closeAdminModal();
+      showToast('Đã khóa Admin Panel');
+    }
 
     function updateKpis() {
       document.getElementById('kpi-products').textContent = products.length;
@@ -1084,6 +1099,9 @@
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
+    if (new URLSearchParams(location.search).get('admin') === '1' || sessionStorage.getItem(KEY_AUTH) === '1') {
+      document.getElementById('admin-trigger-wrap').classList.remove('hidden');
+    }
     applyTheme(activeTheme, false);
     renderProfile();
     renderSponsors();
